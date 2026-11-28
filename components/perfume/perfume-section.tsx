@@ -59,8 +59,8 @@ function PerfumeGrid({
 }) {
   if (perfumes.length === 0) {
     return (
-      <div className="border-t border-ink/10 py-16 text-center" role="status">
-        <p className="text-smoke">{emptyMessage}</p>
+      <div className="py-16 text-center" role="status">
+        <p className="text-gray-500">{emptyMessage}</p>
       </div>
     );
   }

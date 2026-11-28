@@ -9,15 +9,15 @@ type TextFieldProps = ComponentProps<"input"> & {
 export default function TextField({ id, label, hint, ...props }: TextFieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-black">
         {label}
       </label>
       <input
         id={id}
         {...props}
-        className="w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-ink placeholder:text-smoke/60 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20"
+        className="input-base"
       />
-      {hint && <p className="mt-1 text-xs text-smoke">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-gray-400">{hint}</p>}
     </div>
   );
 }

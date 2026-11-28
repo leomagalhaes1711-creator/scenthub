@@ -19,7 +19,7 @@ export default function PerfumesPage({ searchParams }: PerfumesPageProps) {
   return (
     <Suspense
       fallback={
-        <p className="px-6 py-20 text-center text-smoke">
+        <p className="container-page px-6 py-20 text-center text-gray-500">
           A carregar perfumes...
         </p>
       }
@@ -79,7 +79,7 @@ async function PerfumesContent({ searchParams }: PerfumesPageProps) {
   );
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
+    <main className="container-page px-6 py-12">
       <div className="lg:grid lg:grid-cols-[280px_1fr] lg:gap-8">
         {/* Sidebar de filtros */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -89,14 +89,14 @@ async function PerfumesContent({ searchParams }: PerfumesPageProps) {
         {/* Conteúdo principal */}
         <div className="mt-6 lg:mt-0">
           <header className="mb-6">
-            <h1 className="font-display text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+            <h1 className="font-display text-4xl font-semibold tracking-tight text-black md:text-5xl">
               {filters.q ? `Resultados para "${filters.q}"` : "Todos os perfumes"}
             </h1>
-            <p className="mt-2 text-smoke">
+            <p className="mt-2 text-gray-500">
               {results.length}{" "}
               {results.length === 1 ? "perfume encontrado" : "perfumes encontrados"}
               {hasFilters && (
-                <span className="ml-2 text-sm font-medium text-ink/60">(filtrado)</span>
+                <span className="ml-2 text-small font-medium text-gray-400">(filtrado)</span>
               )}
             </p>
           </header>
@@ -106,7 +106,7 @@ async function PerfumesContent({ searchParams }: PerfumesPageProps) {
           </div>
 
           {results.length > 0 ? (
-            <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid-perfumes">
               {results.map((perfume) => (
                 <PerfumeCard
                   key={perfume.id}
@@ -117,17 +117,17 @@ async function PerfumesContent({ searchParams }: PerfumesPageProps) {
             </div>
           ) : (
             <div className="mt-16 text-center">
-              <p className="font-display text-2xl text-ink">
+              <p className="font-display text-2xl text-black">
                 Nenhum perfume encontrado
               </p>
-              <p className="mt-2 text-smoke">
+              <p className="mt-2 text-gray-500">
                 {hasFilters
                   ? "Tente ajustar os filtros ou limpar a pesquisa."
                   : "Experimente outro nome ou marca."}
               </p>
               <Link
                 href="/perfumes"
-                className="mt-6 inline-block rounded-full bg-ink px-6 py-2.5 text-sm font-medium text-paper transition hover:bg-black"
+                className="mt-6 btn-primary"
               >
                 {hasFilters ? "Limpar filtros" : "Ver todos os perfumes"}
               </Link>

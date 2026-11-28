@@ -18,7 +18,7 @@ export default function Navbar() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
-  // Acompanha o estado da sessão (entrar, sair, sessão renovada)
+  // Acompanha o estado da sessão
   useEffect(() => {
     const supabase = createClient();
 
@@ -46,12 +46,12 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur-sm" role="banner">
+    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-sm" role="banner">
       <nav className="flex h-[72px] items-center justify-between px-6 md:px-12" aria-label="Navegação principal">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="font-display text-2xl font-semibold tracking-tight text-ink focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-md px-2 -mx-2"
+          className="font-display text-2xl font-semibold tracking-tight text-black focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white rounded-md px-2 -mx-2"
           aria-label="ScentHub - Página inicial"
         >
           ScentHub
@@ -64,7 +64,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={handleLinkClick}
-              className="text-small font-medium text-ink underline underline-offset-4 hover:text-smoke transition-colors focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-md px-1 -mx-1"
+              className="text-small font-medium text-black underline underline-offset-4 hover:text-gray-500 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white rounded-md px-1 -mx-1"
             >
               {link.label}
             </Link>
@@ -102,7 +102,7 @@ export default function Navbar() {
       {open && (
         <div
           id="mobile-menu"
-          className="md:hidden animate-fade-in border-t border-ink/10 px-6 py-5"
+          className="md:hidden animate-fade-in border-t border-gray-200 px-6 py-5"
           role="navigation"
           aria-label="Menu móvel"
         >
@@ -111,7 +111,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={handleLinkClick}
-              className="text-base font-medium text-ink py-2 hover:text-smoke transition-colors focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-md px-2 -mx-2"
+              className="text-base font-medium text-black py-2 hover:text-gray-500 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white rounded-md px-2 -mx-2"
             >
               {link.label}
             </Link>

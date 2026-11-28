@@ -11,18 +11,21 @@ type FilterSidebarProps = {
     q?: string;
     category?: NoteCategory;
     brand?: string;
-    yearFrom?: string;
-    yearTo?: string;
     minRating?: string;
     sort?: string;
   };
 };
+
+// Número de itens visíveis antes do "Mostrar mais"
+const INITIAL_VISIBLE = 6;
 
 export default function FilterSidebar({ brands, currentFilters }: FilterSidebarProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
   const [localFilters, setLocalFilters] = useState(currentFilters);
+  const [showMoreCategories, setShowMoreCategories] = useState(false);
+  const [showMoreBrands, setShowMoreBrands] = useState(false);
 
   // Sincroniza com URL ao montar
   useEffect(() => {
@@ -76,24 +79,30 @@ export default function FilterSidebar({ brands, currentFilters }: FilterSidebarP
   const categories = getCategories();
   const hasActiveFilters = Object.values(localFilters).some(Boolean);
 
+  // Itens a mostrar (limitados ou todos)
+  const visibleCategories = showMoreCategories ? categories : categories.slice(0, INITIAL_VISIBLE);
+  const visibleBrands = showMoreBrands ? brands : brands.slice(0, INITIAL_VISIBLE);
+  const hasMoreCategories = categories.length > INITIAL_VISIBLE;
+  const hasMoreBrands = brands.length > INITIAL_VISIBLE;
+
   return (
     <>
       {/* Botão mobile para abrir filtros */}
       <button
         type="button"
-        className="lg:hidden w-full mb-6 rounded-xl border border-ink/15 bg-white p-4 text-left transition hover:border-ink/30 focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+        className="lg:hidden w-full mb-6 rounded-xl border border-gray-200 bg-white p-4 text-left transition hover:border-gray-300 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
         onClick={() => setIsOpen(true)}
         aria-expanded={isOpen}
         aria-controls="filter-sidebar"
       >
         <div className="flex items-center gap-2">
-          <svg className="h-5 w-5 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="h-5 w-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 18a1 1 0 011-1h6a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
           </svg>
-          <span className="font-medium text-ink">Filtros</span>
+          <span className="font-medium text-black">Filtros</span>
           {hasActiveFilters && (
-            <span className="ml-auto px-2 py-0.5 text-xs font-medium bg-ink/10 text-ink rounded-full">
+            <span className="ml-auto px-2 py-0.5 text-xs font-medium bg-gray-100 text-black rounded-full">
               {Object.values(localFilters).filter(Boolean).length}
             </span>
           )}
@@ -119,19 +128,19 @@ export default function FilterSidebar({ brands, currentFilters }: FilterSidebarP
         )}
 
         <div
-          className={`relative bg-white lg:border lg:border-ink/10 lg:rounded-xl lg:p-6 ${
+          className={`relative bg-white lg:border lg:border-gray-200 lg:rounded-xl lg:p-6 ${
             isOpen ? "w-full max-w-sm" : "lg:w-full"
           }`}
           role="complementary"
           aria-label="Filtros de perfumes"
         >
           {/* Header mobile */}
-          <div className="lg:hidden flex items-center justify-between p-4 border-b border-ink/10">
-            <h2 className="font-display text-lg font-semibold text-ink">Filtros</h2>
+          <div className="lg:hidden flex items-center justify-between p-4 border-b border-gray-200">
+            <h2 className="font-display text-lg font-semibold text-black">Filtros</h2>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="p-1 text-smoke hover:text-ink transition focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 rounded"
+              className="p-1 text-gray-500 hover:text-black transition focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 rounded"
               aria-label="Fechar filtros"
             >
               <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -153,109 +162,77 @@ export default function FilterSidebar({ brands, currentFilters }: FilterSidebarP
                 value={localFilters.q ?? ""}
                 onChange={(e) => handleChange("q", e.target.value)}
                 placeholder="Pesquisar perfume ou marca..."
-                className="w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-ink placeholder:text-smoke/60 focus:border-focus focus:ring-2 focus:ring-focus/20 focus:outline-none"
+                className="input-base"
               />
             </div>
 
             {/* Categoria */}
-            <div>
-              <h3 className="mb-3 text-small font-medium text-ink">Categoria</h3>
-              <div className="flex flex-wrap gap-2">
-                {categories.map((cat) => (
-                  <label
-                    key={cat}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition cursor-pointer ${
-                      isChecked("category", cat)
-                        ? "bg-ink text-paper"
-                        : "bg-white border border-ink/15 text-ink hover:border-ink/30"
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      value={cat}
-                      checked={isChecked("category", cat)}
-                      onChange={() => handleCheckboxChange("category", cat)}
-                      className="sr-only"
-                    />
-                    {cat}
-                  </label>
-                ))}
-              </div>
-            </div>
+            <FilterSection
+              title="Categoria"
+              items={visibleCategories}
+              hasMore={hasMoreCategories}
+              isExpanded={showMoreCategories}
+              onToggle={() => setShowMoreCategories(!showMoreCategories)}
+              renderItem={(cat) => (
+                <label
+                  key={cat}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition cursor-pointer ${
+                    isChecked("category", cat)
+                      ? "bg-black text-white"
+                      : "bg-white border border-gray-200 text-black hover:border-gray-300"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    value={cat}
+                    checked={isChecked("category", cat)}
+                    onChange={() => handleCheckboxChange("category", cat)}
+                    className="sr-only"
+                  />
+                  {cat}
+                </label>
+              )}
+            />
 
             {/* Marca */}
-            <div>
-              <h3 className="mb-3 text-small font-medium text-ink">Marca</h3>
-              <div className="flex flex-wrap gap-2">
-                {brands.map((brand) => (
-                  <label
-                    key={brand}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition cursor-pointer ${
-                      isChecked("brand", brand)
-                        ? "bg-ink text-paper"
-                        : "bg-white border border-ink/15 text-ink hover:border-ink/30"
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      value={brand}
-                      checked={isChecked("brand", brand)}
-                      onChange={() => handleCheckboxChange("brand", brand)}
-                      className="sr-only"
-                    />
-                    {brand}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            {/* Ano */}
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label htmlFor="yearFrom" className="mb-1.5 block text-small font-medium text-ink">
-                  Ano mínimo
+            <FilterSection
+              title="Marca"
+              items={visibleBrands}
+              hasMore={hasMoreBrands}
+              isExpanded={showMoreBrands}
+              onToggle={() => setShowMoreBrands(!showMoreBrands)}
+              renderItem={(brand) => (
+                <label
+                  key={brand}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition cursor-pointer ${
+                    isChecked("brand", brand)
+                      ? "bg-black text-white"
+                      : "bg-white border border-gray-200 text-black hover:border-gray-300"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    value={brand}
+                    checked={isChecked("brand", brand)}
+                    onChange={() => handleCheckboxChange("brand", brand)}
+                    className="sr-only"
+                  />
+                  {brand}
                 </label>
-                <input
-                  id="yearFrom"
-                  name="yearFrom"
-                  type="number"
-                  min="1700"
-                  max={new Date().getFullYear()}
-                  value={localFilters.yearFrom ?? ""}
-                  onChange={(e) => handleChange("yearFrom", e.target.value)}
-                  placeholder="Ex: 1990"
-                  className="w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-ink placeholder:text-smoke/60 focus:border-ink focus:ring-2 focus:ring-focus/20 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label htmlFor="yearTo" className="mb-1.5 block text-small font-medium text-ink">
-                  Ano máximo
-                </label>
-                <input
-                  id="yearTo"
-                  name="yearTo"
-                  type="number"
-                  min="1700"
-                  max={new Date().getFullYear()}
-                  value={localFilters.yearTo ?? ""}
-                  onChange={(e) => handleChange("yearTo", e.target.value)}
-                  placeholder="Ex: 2020"
-                  className="w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-ink placeholder:text-smoke/60 focus:border-ink focus:ring-2 focus:ring-focus/20 focus:outline-none"
-                />
-              </div>
-            </div>
+              )}
+            />
 
             {/* Avaliação mínima */}
             <div>
-              <h3 className="mb-3 text-small font-medium text-ink">Avaliação mínima</h3>
+              <h3 className="mb-3 text-small font-medium text-black">Avaliação mínima</h3>
               <div className="flex flex-wrap gap-2">
                 {[3, 3.5, 4, 4.5].map((rating) => (
                   <label
                     key={rating}
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition cursor-pointer ${
                       localFilters.minRating === String(rating)
-                        ? "bg-ink text-paper"
-                        : "bg-white border border-ink/15 text-ink hover:border-ink/30"
+                        ? "bg-black text-white"
+                        : "bg-white border border-gray-200 text-black hover:border-gray-300"
                     }`}
                   >
                     <input
@@ -275,7 +252,7 @@ export default function FilterSidebar({ brands, currentFilters }: FilterSidebarP
 
             {/* Ordenação */}
             <div>
-              <label htmlFor="sort" className="mb-1.5 block text-small font-medium text-ink">
+              <label htmlFor="sort" className="mb-1.5 block text-small font-medium text-black">
                 Ordenar por
               </label>
               <select
@@ -283,7 +260,7 @@ export default function FilterSidebar({ brands, currentFilters }: FilterSidebarP
                 name="sort"
                 value={localFilters.sort ?? "name"}
                 onChange={(e) => handleChange("sort", e.target.value)}
-                className="w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-ink focus:border-focus focus:ring-2 focus:ring-focus/20 focus:outline-none"
+                className="input-base"
               >
                 <option value="name">Nome (A-Z)</option>
                 <option value="rating">Melhor avaliação</option>
@@ -294,7 +271,7 @@ export default function FilterSidebar({ brands, currentFilters }: FilterSidebarP
             </div>
 
             {/* Ações */}
-            <div className="flex flex-wrap gap-3 pt-4 border-t border-ink/10">
+            <div className="flex flex-wrap gap-3 pt-4 border-t border-gray-200">
               <button
                 type="submit"
                 className="flex-1 btn-primary"
@@ -315,5 +292,49 @@ export default function FilterSidebar({ brands, currentFilters }: FilterSidebarP
         </div>
       </aside>
     </>
+  );
+}
+
+// Componente reutilizável para secções colapsáveis
+function FilterSection<T>({
+  title,
+  items,
+  hasMore,
+  isExpanded,
+  onToggle,
+  renderItem,
+}: {
+  title: string;
+  items: T[];
+  hasMore: boolean;
+  isExpanded: boolean;
+  onToggle: () => void;
+  renderItem: (item: T) => React.ReactNode;
+}) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-2 mb-3">
+        <h3 className="text-small font-medium text-black">{title}</h3>
+        {hasMore && (
+          <button
+            type="button"
+            onClick={onToggle}
+            className="text-small font-medium text-black underline underline-offset-2 hover:text-gray-500 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 rounded px-1 -mx-1"
+            aria-expanded={isExpanded}
+            aria-controls={`filter-${title.toLowerCase()}`}
+          >
+            {isExpanded ? "Mostrar menos" : "Mostrar mais"}
+          </button>
+        )}
+      </div>
+      <div
+        id={`filter-${title.toLowerCase()}`}
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label={`${title}: ${items.length} opções`}
+      >
+        {items.map(renderItem)}
+      </div>
+    </div>
   );
 }

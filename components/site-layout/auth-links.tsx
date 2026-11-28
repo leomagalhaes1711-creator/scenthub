@@ -22,8 +22,8 @@ export default function AuthLinks({
   }
 
   const linkClass = mobile
-    ? "text-base font-medium text-ink"
-    : "text-small font-medium text-ink underline underline-offset-4 hover:text-smoke transition-colors focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded px-1 -mx-1";
+    ? "text-base font-medium text-black"
+    : "text-small font-medium text-black underline underline-offset-4 hover:text-gray-500 transition-colors focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white rounded px-1 -mx-1";
 
   if (user) {
     return (

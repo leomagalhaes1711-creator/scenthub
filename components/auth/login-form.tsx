@@ -78,7 +78,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full btn-primary py-3"
       >
         {loading ? "Entrando..." : "Entrar"}
       </button>

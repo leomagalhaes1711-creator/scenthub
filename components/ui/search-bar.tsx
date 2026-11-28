@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 
 export default function SearchBar({ defaultValue = "" }: { defaultValue?: string }) {
   const router = useRouter();
-    const [query, setQuery] = useState(defaultValue);
+  const [query, setQuery] = useState(defaultValue);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -17,7 +17,7 @@ export default function SearchBar({ defaultValue = "" }: { defaultValue?: string
     <form
       onSubmit={handleSubmit}
       role="search"
-      className="flex w-full max-w-xl items-center gap-2 rounded-full border border-ink/15 bg-white/80 p-1.5 shadow-sm transition focus-within:border-ink focus-within:shadow-md"
+      className="flex w-full max-w-xl items-center gap-2 rounded-full border border-gray-200 bg-white p-1.5 shadow-sm transition focus-within:border-gray-300 focus-within:shadow-md"
     >
       <input
         type="search"
@@ -25,11 +25,11 @@ export default function SearchBar({ defaultValue = "" }: { defaultValue?: string
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Pesquise por perfume ou marca..."
         aria-label="Pesquisar perfumes"
-        className="min-w-0 flex-1 bg-transparent px-4 py-2 text-ink placeholder:text-smoke/70 focus:outline-none"
+        className="min-w-0 flex-1 bg-transparent px-4 py-2 text-black placeholder:text-gray-400 focus:outline-none"
       />
       <button
         type="submit"
-        className="rounded-full bg-ink px-6 py-2 text-sm font-medium text-paper transition hover:bg-black"
+        className="rounded-full bg-black px-6 py-2 text-sm font-medium text-white transition hover:bg-gray-800"
       >
         Pesquisar
       </button>

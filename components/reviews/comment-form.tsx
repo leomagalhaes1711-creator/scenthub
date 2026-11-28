@@ -8,12 +8,16 @@ type CommentFormProps = {
   perfumeId: string;
   isLoggedIn: boolean;
   initialComment?: CommentWithUser; // se existir, é edição
+  onSuccess?: () => void;
+  onCancel?: () => void;
 };
 
 export default function CommentForm({
   perfumeId,
   isLoggedIn,
   initialComment,
+  onSuccess,
+  onCancel,
 }: CommentFormProps) {
   const [content, setContent] = useState(initialComment?.content ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -24,8 +28,8 @@ export default function CommentForm({
 
   if (!isLoggedIn) {
     return (
-      <div className="border-t border-ink/10 pt-6">
-        <p className="text-smoke">
+      <div className="comment-form">
+        <p className="text-gray-500">
           Entre na sua conta para avaliar este perfume, comentar e guardar
           favoritos.
         </p>
@@ -59,6 +63,7 @@ export default function CommentForm({
     // Sucesso: limpa o formulário (para novo comentário) ou fecha edição
     setContent("");
     setChars(0);
+    onSuccess?.();
   }
 
   async function handleDelete() {
@@ -71,12 +76,13 @@ export default function CommentForm({
 
     if (!result.ok) {
       setError(result.message);
+      return;
     }
-    // Se ok, o parent vai recarregar via cache tag
+    onSuccess?.();
   }
 
   return (
-    <div className="border-t border-ink/10 pt-6">
+    <div className="comment-form">
       <form onSubmit={handleSubmit} className="space-y-3">
         <textarea
           value={content}
@@ -87,19 +93,29 @@ export default function CommentForm({
           }}
           placeholder={isEditing ? "Editar comentário..." : "Escreva o seu comentário..."}
           rows={4}
-          className="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-smoke/60 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20 resize-none"
+          className="input-base resize-none"
           maxLength={2000}
           disabled={loading}
         />
         <div className="flex items-center justify-between">
-          <span className="text-xs text-smoke/70">{chars} / 2000</span>
+          <span className="text-xs text-gray-400">{chars} / 2000</span>
           <div className="flex gap-2">
+            {isEditing && onCancel && (
+              <button
+                type="button"
+                onClick={onCancel}
+                disabled={loading}
+                className="btn-ghost"
+              >
+                Cancelar
+              </button>
+            )}
             {isEditing && (
               <button
                 type="button"
                 onClick={handleDelete}
                 disabled={loading}
-                className="rounded-full border border-red-300 px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                className="btn-ghost text-red-600 hover:text-red-700 hover:bg-red-50"
               >
                 Apagar
               </button>
@@ -107,7 +123,7 @@ export default function CommentForm({
             <button
               type="submit"
               disabled={loading || content.trim().length === 0}
-              className="rounded-full bg-ink px-6 py-2 text-sm font-medium text-paper transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-primary"
             >
               {loading ? (isEditing ? "A guardar..." : "A publicar...") : isEditing ? "Guardar" : "Publicar"}
             </button>

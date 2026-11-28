@@ -15,9 +15,9 @@ async function CommentListContent({ perfumeId, currentUserId }: CommentListProps
 
   return (
     <section className="mt-16">
-      <h2 className="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+      <h2 className="font-display text-3xl font-semibold tracking-tight text-black md:text-4xl">
         Comentários
-        <span className="ml-2 text-lg font-normal text-smoke">({comments.length})</span>
+        <span className="ml-2 text-lg font-normal text-gray-500">({comments.length})</span>
       </h2>
 
       {comments.length > 0 ? (
@@ -32,7 +32,7 @@ async function CommentListContent({ perfumeId, currentUserId }: CommentListProps
           ))}
         </div>
       ) : (
-        <p className="mt-6 text-smoke">Ainda não há comentários. Seja o primeiro a comentar.</p>
+        <p className="mt-6 text-gray-500">Ainda não há comentários. Seja o primeiro a comentar.</p>
       )}
 
       {/* Formulário para novo comentário */}
@@ -44,7 +44,7 @@ async function CommentListContent({ perfumeId, currentUserId }: CommentListProps
 export default function CommentList({ perfumeId, currentUserId }: CommentListProps) {
   return (
     <Suspense
-      fallback={<p className="mt-16 text-center text-smoke">A carregar comentários...</p>}
+      fallback={<p className="mt-16 text-center text-gray-500">A carregar comentários...</p>}
     >
       <CommentListContent perfumeId={perfumeId} currentUserId={currentUserId} />
     </Suspense>

@@ -14,12 +14,12 @@ export default function AuthCard({
   footer,
 }: AuthCardProps) {
   return (
-    <main className="mx-auto flex max-w-6xl justify-center px-6 py-16 md:py-24">
-      <div className="w-full max-w-md rounded-3xl border border-ink/10 bg-white/70 p-8 shadow-sm md:p-10">
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-ink">{title}</h1>
-        <p className="mt-2 text-smoke">{subtitle}</p>
+    <main className="container-page flex max-w-6xl justify-center px-6 py-16 md:py-24">
+      <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-sm md:p-10">
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-black">{title}</h1>
+        <p className="mt-2 text-gray-500">{subtitle}</p>
         <div className="mt-8">{children}</div>
-        <p className="mt-6 text-center text-sm text-smoke">{footer}</p>
+        <p className="mt-6 text-center text-small text-gray-500">{footer}</p>
       </div>
     </main>
   );
