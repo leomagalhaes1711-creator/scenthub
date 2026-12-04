@@ -20,7 +20,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   -- Oud Wood (2007)
   ('oud-wood', 'cardamomo', 'top'),
   ('oud-wood', 'madeira-agar', 'heart'),
-  ('oud-wood', 'sandalwood', 'heart'),
+  ('oud-wood', 'sandalo', 'heart'),
   ('oud-wood', 'vetiver', 'base'),
   ('oud-wood', 'ambar', 'base'),
   ('oud-wood', 'fava-tonka', 'base'),
@@ -58,7 +58,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('oud-wood-intense', 'cardamomo', 'top'),
   ('oud-wood-intense', 'pimenta-preta', 'top'),
   ('oud-wood-intense', 'madeira-agar', 'heart'),
-  ('oud-wood-intense', 'sandalwood', 'heart'),
+  ('oud-wood-intense', 'sandalo', 'heart'),
   ('oud-wood-intense', 'vetiver', 'heart'),
   ('oud-wood-intense', 'ambar', 'base'),
   ('oud-wood-intense', 'baunilha', 'base'),
@@ -213,7 +213,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('gentleman-boisee', 'bergamota', 'top'),
   ('gentleman-boisee', 'iris', 'heart'),
   ('gentleman-boisee', 'cedro', 'heart'),
-  ('gentleman-boisee', 'sandalwood', 'base'),
+  ('gentleman-boisee', 'sandalo', 'base'),
   ('gentleman-boisee', 'patchouli', 'base'),
   ('gentleman-boisee', 'ambar', 'base'),
 
@@ -311,7 +311,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('eau-fraiche', 'cedro', 'heart'),
   ('eau-fraiche', 'tarragon', 'heart'),
   ('eau-fraiche', 'almiscar', 'base'),
-  ('eau-fraiche', 'sandalwood', 'base'),
+  ('eau-fraiche', 'sandalo', 'base'),
   ('eau-fraiche', 'almiscar-branco', 'base'),
 
 -- VIKTOR & ROLF
@@ -353,7 +353,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('green-irish-tweed', 'violeta', 'heart'),
   ('green-irish-tweed', 'folhas-violeta', 'heart'),
   ('green-irish-tweed', 'ambar', 'base'),
-  ('green-irish-tweed', 'sandalwood', 'base'),
+  ('green-irish-tweed', 'sandalo', 'base'),
   ('green-irish-tweed', 'musgo', 'base'),
 
   -- Silver Mountain Water (1995)
@@ -363,7 +363,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('silver-mountain-water', 'petitgrain', 'heart'),
   ('silver-mountain-water', 'groselha-negra', 'heart'),
   ('silver-mountain-water', 'almiscar', 'base'),
-  ('silver-mountain-water', 'sandalwood', 'base'),
+  ('silver-mountain-water', 'sandalo', 'base'),
   ('silver-mountain-water', 'cha', 'base'),
 
 -- PARFUMS DE MARLY
@@ -399,7 +399,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('pegasus', 'heliotropio', 'heart'),
   ('pegasus', 'baunilha', 'base'),
   ('pegasus', 'ambar', 'base'),
-  ('pegasus', 'sandalwood', 'base'),
+  ('pegasus', 'sandalo', 'base'),
 
   -- Herod (2012)
   ('herod', 'canela', 'top'),

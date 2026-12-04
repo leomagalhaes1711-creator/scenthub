@@ -146,7 +146,6 @@ test.describe('FilterSidebar - Visual Regression', () => {
       await openMobileFilters(page);
       const drawer = page.locator('aside[aria-label="Filtros de perfumes"]').first();
       await expect(drawer).toHaveScreenshot('filter-drawer-mobile-open.png', {
-        fullPage: true,
         animations: 'disabled',
       });
     });

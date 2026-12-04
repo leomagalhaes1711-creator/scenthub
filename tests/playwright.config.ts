@@ -110,6 +110,6 @@ export default defineConfig({
   },
 
   // Global setup/teardown
-  globalSetup: require.resolve('./global-setup.ts'),
-  globalTeardown: require.resolve('./global-teardown.ts'),
+  globalSetup: './global-setup.ts',
+  globalTeardown: './global-teardown.ts',
 });
