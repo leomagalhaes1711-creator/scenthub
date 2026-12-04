@@ -488,21 +488,11 @@ a:focus-visible,
   border: 1px solid var(--color-black-soft);
 }
 
-@utility btn-primary-hover:hover {
-  background-color: var(--color-black-soft);
-  opacity: 0.9;
-}
-
 @utility btn-secondary {
   @apply btn;
   background-color: transparent;
   color: var(--color-black-soft);
   border: 1px solid var(--color-border);
-}
-
-@utility btn-secondary-hover:hover {
-  background-color: var(--color-bg-muted);
-  border-color: var(--color-border-strong);
 }
 
 @utility btn-ghost {
@@ -511,11 +501,6 @@ a:focus-visible,
   color: var(--color-text-secondary);
   border: none;
   padding: 10px 16px;
-}
-
-@utility btn-ghost-hover:hover {
-  color: var(--color-black-soft);
-  background-color: var(--color-bg-muted);
 }
 
 @utility btn-icon {
