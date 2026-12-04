@@ -60,7 +60,7 @@ export default function PerfumeShelf({
               triggerRef={ref as React.RefObject<HTMLElement>}
               isOpen={hoveredIndex === index}
               onClose={() => setHoveredIndex(null)}
-              preferredPosition="right"
+              position="right"
             />
 
             {/* Bottle info below */}

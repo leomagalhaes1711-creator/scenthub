@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import type { Variants, Transition } from "framer-motion";
 import { CATEGORY_COLORS } from "@/lib/liquid";
 import type { NoteCategory } from "@/types/note";
 import type { Perfume } from "@/types/perfume";
@@ -14,6 +15,8 @@ interface PerfumeHoverCardProps {
   onClose: () => void;
   position?: "right" | "left" | "top" | "bottom";
 }
+
+type Position = "right" | "left" | "top" | "bottom";
 
 const CARD_WIDTH = 320;
 const CARD_HEIGHT = 420;
@@ -36,9 +39,7 @@ export default function PerfumeHoverCard({
   position: preferredPosition = "right",
 }: PerfumeHoverCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState<"right" | "left" | "top" | "bottom">(
-    preferredPosition
-  );
+  const [position, setPosition] = useState<Position>(preferredPosition);
   const [cardStyle, setCardStyle] = useState<React.CSSProperties>({});
 
   const calculatePosition = useCallback(() => {
@@ -55,18 +56,18 @@ export default function PerfumeHoverCard({
     const spaceBottom = viewportHeight - triggerRect.bottom - VIEWPORT_PADDING;
 
     // Determine best position
-    let bestPosition: "right" | "left" | "top" | "bottom" = "right";
+    let bestPosition: Position = "right";
     let left = 0;
     let top = 0;
 
     // Try preferred position first, then fallbacks
-    const positions: Array<"right" | "left" | "top" | "bottom"> = [
+    const positions: Position[] = [
       preferredPosition,
       "right",
       "left",
       "top",
       "bottom",
-    ].filter((p, i, arr) => arr.indexOf(p) === i);
+    ].filter((p, i, arr) => arr.indexOf(p) === i) as Position[];
 
     for (const pos of positions) {
       switch (pos) {
@@ -163,10 +164,14 @@ export default function PerfumeHoverCard({
   }, [isOpen, onClose]);
 
   // Animation variants based on position
-  const getVariants = (pos: typeof position) => {
-    const base = {
+  const getVariants = (pos: Position): Variants => {
+    const base: Variants = {
       hidden: { opacity: 0, scale: 0.95 },
-      visible: { opacity: 1, scale: 1, transition: { type: "spring", damping: 25, stiffness: 300 } },
+      visible: {
+        opacity: 1,
+        scale: 1,
+        transition: { type: "spring", damping: 25, stiffness: 300 } as Transition
+      },
       exit: { opacity: 0, scale: 0.95, transition: { duration: 0.15 } },
     };
 
@@ -179,6 +184,8 @@ export default function PerfumeHoverCard({
         return { ...base, hidden: { ...base.hidden, y: 20 }, exit: { ...base.exit, y: 20 } };
       case "bottom":
         return { ...base, hidden: { ...base.hidden, y: -20 }, exit: { ...base.exit, y: -20 } };
+      default:
+        return base;
     }
   };
 
@@ -290,7 +297,7 @@ export default function PerfumeHoverCard({
   );
 }
 
-function getArrowPosition(position: "right" | "left" | "top" | "bottom") {
+function getArrowPosition(position: Position) {
   switch (position) {
     case "right":
       return { left: "-6px", top: "50%", transform: "translateY(-50%) rotate(45deg)" };
