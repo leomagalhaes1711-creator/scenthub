@@ -5,10 +5,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import AuthLinks from "@/components/site-layout/auth-links";
+import MegaMenu from "@/components/site-layout/mega-menu";
 import { createClient } from "@/lib/supabase/client";
 
 const links = [
-  { href: "/perfumes", label: "Perfumes" },
   { href: "/favorites", label: "Favoritos" },
 ];
 
@@ -59,6 +59,7 @@ export default function Navbar() {
 
         {/* Menu para ecrãs grandes */}
         <div className="hidden items-center gap-6 md:flex" role="navigation" aria-label="Navegação principal">
+          <MegaMenu />
           {links.map((link) => (
             <Link
               key={link.href}
@@ -106,6 +107,7 @@ export default function Navbar() {
           role="navigation"
           aria-label="Menu móvel"
         >
+          <MegaMenu />
           {links.map((link) => (
             <Link
               key={link.href}

@@ -1,0 +1,773 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "perfume-wall/performance/core-web-vitals.spec.ts",
+      "--project=chromium",
+      "-g",
+      "Perfumes Page"
+    ],
+    "configFile": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\playwright.config.ts",
+    "rootDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\global-setup.ts",
+    "globalTeardown": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\global-teardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "mobile-safari",
+        "name": "mobile-safari",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "tablet-ipad",
+        "name": "tablet-ipad",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "tablet-android",
+        "name": "tablet-android",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "visual-chromium",
+        "name": "visual-chromium",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "a11y-chromium",
+        "name": "a11y-chromium",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/Leo da Betinha/Desktop/scenthub/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "perf-chromium",
+        "name": "perf-chromium",
+        "testDir": "C:/Users/Leo da Betinha/Desktop/scenthub/tests/perfume-wall",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall",
+        "snapshotDir": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\baselines",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "test-results/results.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 4,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://localhost:3000",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "NODE_ENV": "test"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "performance\\core-web-vitals.spec.ts",
+      "file": "performance/core-web-vitals.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Core Web Vitals - Perfumes Page",
+          "file": "performance/core-web-vitals.spec.ts",
+          "line": 19,
+          "column": 6,
+          "specs": [
+            {
+              "title": "LCP < 2.5s @perf",
+              "ok": false,
+              "tags": [
+                "perf"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5540,
+                      "error": {
+                        "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function",
+                        "stack": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:28:26",
+                        "location": {
+                          "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                          "column": 26,
+                          "line": 28
+                        },
+                        "snippet": " \u001b[90m 26 |\u001b[39m   test(\u001b[32m'LCP < 2.5s @perf'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 27 |\u001b[39m     \u001b[36mawait\u001b[39m setViewport(page\u001b[33m,\u001b[39m \u001b[32m'desktop'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 28 |\u001b[39m     \u001b[36mconst\u001b[39m vitals \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m measureCoreWebVitals(page)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 29 |\u001b[39m     \u001b[36mconst\u001b[39m result \u001b[33m=\u001b[39m assertCoreWebVitals(vitals\u001b[33m,\u001b[39m { lcp\u001b[33m:\u001b[39m \u001b[35m2500\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 30 |\u001b[39m     expect(result\u001b[33m.\u001b[39mpassed)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                            "column": 26,
+                            "line": 28
+                          },
+                          "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n\n  26 |   test('LCP < 2.5s @perf', async ({ page }) => {\n  27 |     await setViewport(page, 'desktop');\n> 28 |     const vitals = await measureCoreWebVitals(page);\n     |                          ^\n  29 |     const result = assertCoreWebVitals(vitals, { lcp: 2500 });\n  30 |     expect(result.passed).toBe(true);\n  31 |   });\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:28:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:07:06.442Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-1afdf-Perfumes-Page-LCP-2-5s-perf-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-1afdf-Perfumes-Page-LCP-2-5s-perf-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-1afdf-Perfumes-Page-LCP-2-5s-perf-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                        "column": 26,
+                        "line": 28
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "63e6367e4bae265980b7-600b378c81c00ec016a4",
+              "file": "performance/core-web-vitals.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "INP < 200ms @perf",
+              "ok": false,
+              "tags": [
+                "perf"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5499,
+                      "error": {
+                        "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function",
+                        "stack": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:35:26",
+                        "location": {
+                          "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                          "column": 26,
+                          "line": 35
+                        },
+                        "snippet": " \u001b[90m 33 |\u001b[39m   test(\u001b[32m'INP < 200ms @perf'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 34 |\u001b[39m     \u001b[36mawait\u001b[39m setViewport(page\u001b[33m,\u001b[39m \u001b[32m'desktop'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m     \u001b[36mconst\u001b[39m vitals \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m measureCoreWebVitals(page)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m     \u001b[36mconst\u001b[39m result \u001b[33m=\u001b[39m assertCoreWebVitals(vitals\u001b[33m,\u001b[39m { inp\u001b[33m:\u001b[39m \u001b[35m200\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m     expect(result\u001b[33m.\u001b[39mpassed)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                            "column": 26,
+                            "line": 35
+                          },
+                          "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n\n  33 |   test('INP < 200ms @perf', async ({ page }) => {\n  34 |     await setViewport(page, 'desktop');\n> 35 |     const vitals = await measureCoreWebVitals(page);\n     |                          ^\n  36 |     const result = assertCoreWebVitals(vitals, { inp: 200 });\n  37 |     expect(result.passed).toBe(true);\n  38 |   });\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:35:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:07:06.442Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-9e9c9-erfumes-Page-INP-200ms-perf-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-9e9c9-erfumes-Page-INP-200ms-perf-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-9e9c9-erfumes-Page-INP-200ms-perf-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                        "column": 26,
+                        "line": 35
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "63e6367e4bae265980b7-602235a5b84f42bc4b56",
+              "file": "performance/core-web-vitals.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "CLS < 0.1 @perf",
+              "ok": false,
+              "tags": [
+                "perf"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5587,
+                      "error": {
+                        "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function",
+                        "stack": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:42:26",
+                        "location": {
+                          "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                          "column": 26,
+                          "line": 42
+                        },
+                        "snippet": " \u001b[90m 40 |\u001b[39m   test(\u001b[32m'CLS < 0.1 @perf'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 41 |\u001b[39m     \u001b[36mawait\u001b[39m setViewport(page\u001b[33m,\u001b[39m \u001b[32m'desktop'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 42 |\u001b[39m     \u001b[36mconst\u001b[39m vitals \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m measureCoreWebVitals(page)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 43 |\u001b[39m     \u001b[36mconst\u001b[39m result \u001b[33m=\u001b[39m assertCoreWebVitals(vitals\u001b[33m,\u001b[39m { cls\u001b[33m:\u001b[39m \u001b[35m0.1\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m     expect(result\u001b[33m.\u001b[39mpassed)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 45 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                            "column": 26,
+                            "line": 42
+                          },
+                          "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n\n  40 |   test('CLS < 0.1 @perf', async ({ page }) => {\n  41 |     await setViewport(page, 'desktop');\n> 42 |     const vitals = await measureCoreWebVitals(page);\n     |                          ^\n  43 |     const result = assertCoreWebVitals(vitals, { cls: 0.1 });\n  44 |     expect(result.passed).toBe(true);\n  45 |   });\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:42:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:07:06.410Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-e3d10--Perfumes-Page-CLS-0-1-perf-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-e3d10--Perfumes-Page-CLS-0-1-perf-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-e3d10--Perfumes-Page-CLS-0-1-perf-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                        "column": 26,
+                        "line": 42
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "63e6367e4bae265980b7-8726950fbbab26f135d6",
+              "file": "performance/core-web-vitals.spec.ts",
+              "line": 40,
+              "column": 3
+            },
+            {
+              "title": "FCP < 1.8s @perf",
+              "ok": false,
+              "tags": [
+                "perf"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 5448,
+                      "error": {
+                        "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function",
+                        "stack": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:49:26",
+                        "location": {
+                          "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                          "column": 26,
+                          "line": 49
+                        },
+                        "snippet": " \u001b[90m 47 |\u001b[39m   test(\u001b[32m'FCP < 1.8s @perf'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 48 |\u001b[39m     \u001b[36mawait\u001b[39m setViewport(page\u001b[33m,\u001b[39m \u001b[32m'desktop'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 49 |\u001b[39m     \u001b[36mconst\u001b[39m vitals \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m measureCoreWebVitals(page)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 50 |\u001b[39m     \u001b[36mconst\u001b[39m result \u001b[33m=\u001b[39m assertCoreWebVitals(vitals\u001b[33m,\u001b[39m { fcp\u001b[33m:\u001b[39m \u001b[35m1800\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 51 |\u001b[39m     expect(result\u001b[33m.\u001b[39mpassed)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 52 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                            "column": 26,
+                            "line": 49
+                          },
+                          "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n\n  47 |   test('FCP < 1.8s @perf', async ({ page }) => {\n  48 |     await setViewport(page, 'desktop');\n> 49 |     const vitals = await measureCoreWebVitals(page);\n     |                          ^\n  50 |     const result = assertCoreWebVitals(vitals, { fcp: 1800 });\n  51 |     expect(result.passed).toBe(true);\n  52 |   });\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:49:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:07:06.442Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-f7c7d-Perfumes-Page-FCP-1-8s-perf-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-f7c7d-Perfumes-Page-FCP-1-8s-perf-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-f7c7d-Perfumes-Page-FCP-1-8s-perf-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                        "column": 26,
+                        "line": 49
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "63e6367e4bae265980b7-55525895f8ff39fb7cb8",
+              "file": "performance/core-web-vitals.spec.ts",
+              "line": 47,
+              "column": 3
+            },
+            {
+              "title": "TTFB < 600ms @perf",
+              "ok": false,
+              "tags": [
+                "perf"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 2015,
+                      "error": {
+                        "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function",
+                        "stack": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:56:26",
+                        "location": {
+                          "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                          "column": 26,
+                          "line": 56
+                        },
+                        "snippet": " \u001b[90m 54 |\u001b[39m   test(\u001b[32m'TTFB < 600ms @perf'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 55 |\u001b[39m     \u001b[36mawait\u001b[39m setViewport(page\u001b[33m,\u001b[39m \u001b[32m'desktop'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 56 |\u001b[39m     \u001b[36mconst\u001b[39m vitals \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m measureCoreWebVitals(page)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 57 |\u001b[39m     \u001b[36mconst\u001b[39m result \u001b[33m=\u001b[39m assertCoreWebVitals(vitals\u001b[33m,\u001b[39m { ttfb\u001b[33m:\u001b[39m \u001b[35m600\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 58 |\u001b[39m     expect(result\u001b[33m.\u001b[39mpassed)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 59 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                            "column": 26,
+                            "line": 56
+                          },
+                          "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n\n  54 |   test('TTFB < 600ms @perf', async ({ page }) => {\n  55 |     await setViewport(page, 'desktop');\n> 56 |     const vitals = await measureCoreWebVitals(page);\n     |                          ^\n  57 |     const result = assertCoreWebVitals(vitals, { ttfb: 600 });\n  58 |     expect(result.passed).toBe(true);\n  59 |   });\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:56:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:07:12.878Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-2e836-rfumes-Page-TTFB-600ms-perf-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-2e836-rfumes-Page-TTFB-600ms-perf-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-2e836-rfumes-Page-TTFB-600ms-perf-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                        "column": 26,
+                        "line": 56
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "63e6367e4bae265980b7-a177702d13081202f015",
+              "file": "performance/core-web-vitals.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "All Core Web Vitals pass @perf",
+              "ok": false,
+              "tags": [
+                "perf"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 1927,
+                      "error": {
+                        "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function",
+                        "stack": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:63:26",
+                        "location": {
+                          "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                          "column": 26,
+                          "line": 63
+                        },
+                        "snippet": " \u001b[90m 61 |\u001b[39m   test(\u001b[32m'All Core Web Vitals pass @perf'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 62 |\u001b[39m     \u001b[36mawait\u001b[39m setViewport(page\u001b[33m,\u001b[39m \u001b[32m'desktop'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 63 |\u001b[39m     \u001b[36mconst\u001b[39m vitals \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m measureCoreWebVitals(page)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 64 |\u001b[39m     \u001b[36mconst\u001b[39m result \u001b[33m=\u001b[39m assertCoreWebVitals(vitals)\u001b[33m;\u001b[39m\n \u001b[90m 65 |\u001b[39m     \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mresult\u001b[33m.\u001b[39mpassed) {\n \u001b[90m 66 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\u001b[32m'CWV Failures:'\u001b[39m\u001b[33m,\u001b[39m result\u001b[33m.\u001b[39mfailures)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                            "column": 26,
+                            "line": 63
+                          },
+                          "message": "TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function\n\n  61 |   test('All Core Web Vitals pass @perf', async ({ page }) => {\n  62 |     await setViewport(page, 'desktop');\n> 63 |     const vitals = await measureCoreWebVitals(page);\n     |                          ^\n  64 |     const result = assertCoreWebVitals(vitals);\n  65 |     if (!result.passed) {\n  66 |       console.log('CWV Failures:', result.failures);\n    at C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts:63:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T12:07:12.894Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-01f0f-l-Core-Web-Vitals-pass-perf-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-01f0f-l-Core-Web-Vitals-pass-perf-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\test-results\\performance-core-web-vital-01f0f-l-Core-Web-Vitals-pass-perf-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Leo da Betinha\\Desktop\\scenthub\\tests\\perfume-wall\\performance\\core-web-vitals.spec.ts",
+                        "column": 26,
+                        "line": 63
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "63e6367e4bae265980b7-d1946c9dc10103c4c006",
+              "file": "performance/core-web-vitals.spec.ts",
+              "line": 61,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T12:07:04.085Z",
+    "duration": 11035.207,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

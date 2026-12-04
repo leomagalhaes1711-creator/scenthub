@@ -1,0 +1,220 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="6" time="11.035207">
+<testsuite name="performance\core-web-vitals.spec.ts" timestamp="2026-12-04T12:07:05.837Z" hostname="chromium" tests="6" failures="0" skipped="0" time="26.016" errors="6">
+<testcase name="Core Web Vitals - Perfumes Page › LCP &lt; 2.5s @perf" classname="performance\core-web-vitals.spec.ts" time="5.54">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-1afdf-Perfumes-Page-LCP-2-5s-perf-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-1afdf-Perfumes-Page-LCP-2-5s-perf-chromium\video.webm]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-1afdf-Perfumes-Page-LCP-2-5s-perf-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="(0 , _testHelpers.measureCoreWebVitals) is not a function" type="TypeError">
+<![CDATA[  [chromium] › performance\core-web-vitals.spec.ts:26:3 › Core Web Vitals - Perfumes Page › LCP < 2.5s @perf 
+
+    TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function
+
+      26 |   test('LCP < 2.5s @perf', async ({ page }) => {
+      27 |     await setViewport(page, 'desktop');
+    > 28 |     const vitals = await measureCoreWebVitals(page);
+         |                          ^
+      29 |     const result = assertCoreWebVitals(vitals, { lcp: 2500 });
+      30 |     expect(result.passed).toBe(true);
+      31 |   });
+        at C:\Users\Leo da Betinha\Desktop\scenthub\tests\perfume-wall\performance\core-web-vitals.spec.ts:28:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-1afdf-Perfumes-Page-LCP-2-5s-perf-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-1afdf-Perfumes-Page-LCP-2-5s-perf-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\performance-core-web-vital-1afdf-Perfumes-Page-LCP-2-5s-perf-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="Core Web Vitals - Perfumes Page › INP &lt; 200ms @perf" classname="performance\core-web-vitals.spec.ts" time="5.499">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-9e9c9-erfumes-Page-INP-200ms-perf-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-9e9c9-erfumes-Page-INP-200ms-perf-chromium\video.webm]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-9e9c9-erfumes-Page-INP-200ms-perf-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="(0 , _testHelpers.measureCoreWebVitals) is not a function" type="TypeError">
+<![CDATA[  [chromium] › performance\core-web-vitals.spec.ts:33:3 › Core Web Vitals - Perfumes Page › INP < 200ms @perf 
+
+    TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function
+
+      33 |   test('INP < 200ms @perf', async ({ page }) => {
+      34 |     await setViewport(page, 'desktop');
+    > 35 |     const vitals = await measureCoreWebVitals(page);
+         |                          ^
+      36 |     const result = assertCoreWebVitals(vitals, { inp: 200 });
+      37 |     expect(result.passed).toBe(true);
+      38 |   });
+        at C:\Users\Leo da Betinha\Desktop\scenthub\tests\perfume-wall\performance\core-web-vitals.spec.ts:35:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-9e9c9-erfumes-Page-INP-200ms-perf-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-9e9c9-erfumes-Page-INP-200ms-perf-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\performance-core-web-vital-9e9c9-erfumes-Page-INP-200ms-perf-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="Core Web Vitals - Perfumes Page › CLS &lt; 0.1 @perf" classname="performance\core-web-vitals.spec.ts" time="5.587">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-e3d10--Perfumes-Page-CLS-0-1-perf-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-e3d10--Perfumes-Page-CLS-0-1-perf-chromium\video.webm]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-e3d10--Perfumes-Page-CLS-0-1-perf-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="(0 , _testHelpers.measureCoreWebVitals) is not a function" type="TypeError">
+<![CDATA[  [chromium] › performance\core-web-vitals.spec.ts:40:3 › Core Web Vitals - Perfumes Page › CLS < 0.1 @perf 
+
+    TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function
+
+      40 |   test('CLS < 0.1 @perf', async ({ page }) => {
+      41 |     await setViewport(page, 'desktop');
+    > 42 |     const vitals = await measureCoreWebVitals(page);
+         |                          ^
+      43 |     const result = assertCoreWebVitals(vitals, { cls: 0.1 });
+      44 |     expect(result.passed).toBe(true);
+      45 |   });
+        at C:\Users\Leo da Betinha\Desktop\scenthub\tests\perfume-wall\performance\core-web-vitals.spec.ts:42:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-e3d10--Perfumes-Page-CLS-0-1-perf-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-e3d10--Perfumes-Page-CLS-0-1-perf-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\performance-core-web-vital-e3d10--Perfumes-Page-CLS-0-1-perf-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="Core Web Vitals - Perfumes Page › FCP &lt; 1.8s @perf" classname="performance\core-web-vitals.spec.ts" time="5.448">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-f7c7d-Perfumes-Page-FCP-1-8s-perf-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-f7c7d-Perfumes-Page-FCP-1-8s-perf-chromium\video.webm]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-f7c7d-Perfumes-Page-FCP-1-8s-perf-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="(0 , _testHelpers.measureCoreWebVitals) is not a function" type="TypeError">
+<![CDATA[  [chromium] › performance\core-web-vitals.spec.ts:47:3 › Core Web Vitals - Perfumes Page › FCP < 1.8s @perf 
+
+    TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function
+
+      47 |   test('FCP < 1.8s @perf', async ({ page }) => {
+      48 |     await setViewport(page, 'desktop');
+    > 49 |     const vitals = await measureCoreWebVitals(page);
+         |                          ^
+      50 |     const result = assertCoreWebVitals(vitals, { fcp: 1800 });
+      51 |     expect(result.passed).toBe(true);
+      52 |   });
+        at C:\Users\Leo da Betinha\Desktop\scenthub\tests\perfume-wall\performance\core-web-vitals.spec.ts:49:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-f7c7d-Perfumes-Page-FCP-1-8s-perf-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-f7c7d-Perfumes-Page-FCP-1-8s-perf-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\performance-core-web-vital-f7c7d-Perfumes-Page-FCP-1-8s-perf-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="Core Web Vitals - Perfumes Page › TTFB &lt; 600ms @perf" classname="performance\core-web-vitals.spec.ts" time="2.015">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-2e836-rfumes-Page-TTFB-600ms-perf-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-2e836-rfumes-Page-TTFB-600ms-perf-chromium\video.webm]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-2e836-rfumes-Page-TTFB-600ms-perf-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="(0 , _testHelpers.measureCoreWebVitals) is not a function" type="TypeError">
+<![CDATA[  [chromium] › performance\core-web-vitals.spec.ts:54:3 › Core Web Vitals - Perfumes Page › TTFB < 600ms @perf 
+
+    TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function
+
+      54 |   test('TTFB < 600ms @perf', async ({ page }) => {
+      55 |     await setViewport(page, 'desktop');
+    > 56 |     const vitals = await measureCoreWebVitals(page);
+         |                          ^
+      57 |     const result = assertCoreWebVitals(vitals, { ttfb: 600 });
+      58 |     expect(result.passed).toBe(true);
+      59 |   });
+        at C:\Users\Leo da Betinha\Desktop\scenthub\tests\perfume-wall\performance\core-web-vitals.spec.ts:56:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-2e836-rfumes-Page-TTFB-600ms-perf-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-2e836-rfumes-Page-TTFB-600ms-perf-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\performance-core-web-vital-2e836-rfumes-Page-TTFB-600ms-perf-chromium\error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="Core Web Vitals - Perfumes Page › All Core Web Vitals pass @perf" classname="performance\core-web-vitals.spec.ts" time="1.927">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-01f0f-l-Core-Web-Vitals-pass-perf-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-01f0f-l-Core-Web-Vitals-pass-perf-chromium\video.webm]]
+
+[[ATTACHMENT|..\..\test-results\performance-core-web-vital-01f0f-l-Core-Web-Vitals-pass-perf-chromium\error-context.md]]
+]]>
+</system-out>
+<error message="(0 , _testHelpers.measureCoreWebVitals) is not a function" type="TypeError">
+<![CDATA[  [chromium] › performance\core-web-vitals.spec.ts:61:3 › Core Web Vitals - Perfumes Page › All Core Web Vitals pass @perf 
+
+    TypeError: (0 , _testHelpers.measureCoreWebVitals) is not a function
+
+      61 |   test('All Core Web Vitals pass @perf', async ({ page }) => {
+      62 |     await setViewport(page, 'desktop');
+    > 63 |     const vitals = await measureCoreWebVitals(page);
+         |                          ^
+      64 |     const result = assertCoreWebVitals(vitals);
+      65 |     if (!result.passed) {
+      66 |       console.log('CWV Failures:', result.failures);
+        at C:\Users\Leo da Betinha\Desktop\scenthub\tests\perfume-wall\performance\core-web-vitals.spec.ts:63:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-01f0f-l-Core-Web-Vitals-pass-perf-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test-results\performance-core-web-vital-01f0f-l-Core-Web-Vitals-pass-perf-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\performance-core-web-vital-01f0f-l-Core-Web-Vitals-pass-perf-chromium\error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

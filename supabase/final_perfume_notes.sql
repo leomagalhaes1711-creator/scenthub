@@ -1,5 +1,6 @@
 -- =====================================================
--- ScentHub: Pirâmides olfativas completas para 50 perfumes
+-- ScentHub: Pirâmides olfativas completas para 38 perfumes
+-- (sem Gucci, h24, Voyage, Un Jardin, Colonia, Fahrenheit Le Parfum)
 -- Assume que as notas já existem na tabela 'notes'
 -- Executa em uma única vez
 -- =====================================================
@@ -19,7 +20,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   -- Oud Wood (2007)
   ('oud-wood', 'cardamomo', 'top'),
   ('oud-wood', 'madeira-agar', 'heart'),
-  ('oud-wood', 'sandalo', 'heart'),
+  ('oud-wood', 'sandalwood', 'heart'),
   ('oud-wood', 'vetiver', 'base'),
   ('oud-wood', 'ambar', 'base'),
   ('oud-wood', 'fava-tonka', 'base'),
@@ -57,7 +58,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('oud-wood-intense', 'cardamomo', 'top'),
   ('oud-wood-intense', 'pimenta-preta', 'top'),
   ('oud-wood-intense', 'madeira-agar', 'heart'),
-  ('oud-wood-intense', 'sandalo', 'heart'),
+  ('oud-wood-intense', 'sandalwood', 'heart'),
   ('oud-wood-intense', 'vetiver', 'heart'),
   ('oud-wood-intense', 'ambar', 'base'),
   ('oud-wood-intense', 'baunilha', 'base'),
@@ -212,7 +213,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('gentleman-boisee', 'bergamota', 'top'),
   ('gentleman-boisee', 'iris', 'heart'),
   ('gentleman-boisee', 'cedro', 'heart'),
-  ('gentleman-boisee', 'sandalo', 'base'),
+  ('gentleman-boisee', 'sandalwood', 'base'),
   ('gentleman-boisee', 'patchouli', 'base'),
   ('gentleman-boisee', 'ambar', 'base'),
 
@@ -257,53 +258,6 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('valentino-uomo-noir', 'madeiras', 'base'),
   ('valentino-uomo-noir', 'patchouli', 'base'),
 
--- GUCCI
-  -- Guilty Pour Homme (2015)
-  ('gucci-guilty', 'lavanda', 'top'),
-  ('gucci-guilty', 'limao', 'top'),
-  ('gucci-guilty', 'flor-laranjeira', 'heart'),
-  ('gucci-guilty', 'neroli', 'heart'),
-  ('gucci-guilty', 'patchouli', 'base'),
-  ('gucci-guilty', 'cedro', 'base'),
-  ('gucci-guilty', 'baunilha', 'base'),
-
-  -- Guilty Elixir de Parfum (2023)
-  ('gucci-guilty-elixir', 'cardamomo', 'top'),
-  ('gucci-guilty-elixir', 'noz-moscada', 'top'),
-  ('gucci-guilty-elixir', 'lavanda', 'heart'),
-  ('gucci-guilty-elixir', 'couro', 'heart'),
-  ('gucci-guilty-elixir', 'patchouli', 'base'),
-  ('gucci-guilty-elixir', 'ambar', 'base'),
-  ('gucci-guilty-elixir', 'baunilha', 'base'),
-
-  -- Intense Oud (2016)
-  ('gucci-intense-oud', 'incenso', 'top'),
-  ('gucci-intense-oud', 'couro', 'top'),
-  ('gucci-intense-oud', 'rosa', 'heart'),
-  ('gucci-intense-oud', 'madeira-agar', 'heart'),
-  ('gucci-intense-oud', 'ambar', 'base'),
-  ('gucci-intense-oud', 'madeira-agar', 'base'),
-  ('gucci-intense-oud', 'patchouli', 'base'),
-
-  -- Guilty Black (2017)
-  ('gucci-guilty-black', 'lavanda', 'top'),
-  ('gucci-guilty-black', 'pimenta-rosa', 'top'),
-  ('gucci-guilty-black', 'flor-laranjeira', 'heart'),
-  ('gucci-guilty-black', 'neroli', 'heart'),
-  ('gucci-guilty-black', 'patchouli', 'base'),
-  ('gucci-guilty-black', 'cedro', 'base'),
-  ('gucci-guilty-black', 'musgo', 'base'),
-
-  -- Gucci by Gucci Pour Homme (2017)
-  ('gucci-by-gucci', 'bergamota', 'top'),
-  ('gucci-by-gucci', 'cipreste', 'top'),
-  ('gucci-by-gucci', 'lavanda', 'top'),
-  ('gucci-by-gucci', 'jasmim', 'heart'),
-  ('gucci-by-gucci', 'tabaco', 'heart'),
-  ('gucci-by-gucci', 'patchouli', 'base'),
-  ('gucci-by-gucci', 'ambar', 'base'),
-  ('gucci-by-gucci', 'elemi', 'base'),
-
 -- VERSACE
   -- Dylan Blue (2018)
   ('dylan-blue', 'bergamota', 'top'),
@@ -316,7 +270,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('dylan-blue', 'fava-tonka', 'base'),
   ('dylan-blue', 'almiscar', 'base'),
 
-  -- Pour Homme (2008)
+  -- Versace Pour Homme (2008)
   ('pour-homme-versace', 'limao', 'top'),
   ('pour-homme-versace', 'bergamota', 'top'),
   ('pour-homme-versace', 'neroli', 'top'),
@@ -357,7 +311,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('eau-fraiche', 'cedro', 'heart'),
   ('eau-fraiche', 'tarragon', 'heart'),
   ('eau-fraiche', 'almiscar', 'base'),
-  ('eau-fraiche', 'sandalo', 'base'),
+  ('eau-fraiche', 'sandalwood', 'base'),
   ('eau-fraiche', 'almiscar-branco', 'base'),
 
 -- VIKTOR & ROLF
@@ -399,7 +353,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('green-irish-tweed', 'violeta', 'heart'),
   ('green-irish-tweed', 'folhas-violeta', 'heart'),
   ('green-irish-tweed', 'ambar', 'base'),
-  ('green-irish-tweed', 'sandalo', 'base'),
+  ('green-irish-tweed', 'sandalwood', 'base'),
   ('green-irish-tweed', 'musgo', 'base'),
 
   -- Silver Mountain Water (1995)
@@ -409,7 +363,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('silver-mountain-water', 'petitgrain', 'heart'),
   ('silver-mountain-water', 'groselha-negra', 'heart'),
   ('silver-mountain-water', 'almiscar', 'base'),
-  ('silver-mountain-water', 'sandalo', 'base'),
+  ('silver-mountain-water', 'sandalwood', 'base'),
   ('silver-mountain-water', 'cha', 'base'),
 
 -- PARFUMS DE MARLY
@@ -445,7 +399,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('pegasus', 'heliotropio', 'heart'),
   ('pegasus', 'baunilha', 'base'),
   ('pegasus', 'ambar', 'base'),
-  ('pegasus', 'sandalo', 'base'),
+  ('pegasus', 'sandalwood', 'base'),
 
   -- Herod (2012)
   ('herod', 'canela', 'top'),
@@ -466,60 +420,7 @@ INSERT INTO public.perfume_notes (perfume_id, note_id, type) VALUES
   ('percival', 'notas-aromaticas', 'heart'),
   ('percival', 'almiscar', 'base'),
   ('percival', 'ambar', 'base'),
-  ('percival', 'madeiras', 'base'),
-
--- HERMÈS
-  -- H24 (2021)
-  ('h24', 'clary-salvia', 'top'),
-  ('h24', 'narciso-absoluto', 'top'),
-  ('h24', 'madeira-rosa', 'heart'),
-  ('h24', 'notas-metalicas', 'heart'),
-  ('h24', 'vetiver', 'base'),
-  ('h24', 'musgo', 'base'),
-  ('h24', 'sandalo', 'base'),
-
-  -- Voyage d'Hermès (2010)
-  ('voyage-dhermes', 'limao', 'top'),
-  ('voyage-dhermes', 'cardamomo', 'top'),
-  ('voyage-dhermes', 'especiarias', 'top'),
-  ('voyage-dhermes', 'flor-gengibre', 'heart'),
-  ('voyage-dhermes', 'hedione', 'heart'),
-  ('voyage-dhermes', 'madeiras', 'base'),
-  ('voyage-dhermes', 'almiscar', 'base'),
-  ('voyage-dhermes', 'musgo', 'base'),
-
-  -- Un Jardin sur le Nil (2005)
-  ('un-jardin-sur-le-nil', 'manga-verde', 'top'),
-  ('un-jardin-sur-le-nil', 'tomate', 'top'),
-  ('un-jardin-sur-le-nil', 'cenoura', 'top'),
-  ('un-jardin-sur-le-nil', 'lote', 'heart'),
-  ('un-jardin-sur-le-nil', 'jacinto', 'heart'),
-  ('un-jardin-sur-le-nil', 'iris', 'heart'),
-  ('un-jardin-sur-le-nil', 'incenso', 'base'),
-  ('un-jardin-sur-le-nil', 'musgo', 'base'),
-  ('un-jardin-sur-le-nil', 'madeira-sicomoro', 'base'),
-
--- ACQUA DI PARMA
-  -- Colonia (1916)
-  ('colonia', 'limao', 'top'),
-  ('colonia', 'bergamota', 'top'),
-  ('colonia', 'laranja', 'top'),
-  ('colonia', 'lavanda', 'heart'),
-  ('colonia', 'rosa', 'heart'),
-  ('colonia', 'verbena', 'heart'),
-  ('colonia', 'vetiver', 'base'),
-  ('colonia', 'sandalo', 'base'),
-  ('colonia', 'ambar', 'base'),
-
--- DIOR
-  -- Fahrenheit Le Parfum (2024)
-  ('fahrenheit-le-parfum', 'mandarina', 'top'),
-  ('fahrenheit-le-parfum', 'bergamota', 'top'),
-  ('fahrenheit-le-parfum', 'couro', 'heart'),
-  ('fahrenheit-le-parfum', 'violeta', 'heart'),
-  ('fahrenheit-le-parfum', 'benjoim', 'base'),
-  ('fahrenheit-le-parfum', 'ambar', 'base'),
-  ('fahrenheit-le-parfum', 'baunilha', 'base')
+  ('percival', 'madeiras', 'base')
 
 ON CONFLICT (perfume_id, note_id, type) DO NOTHING;
 
@@ -540,14 +441,10 @@ WHERE p.id IN (
   'luna-rossa-carbon','luna-rossa-ocean','luna-rossa-sport','prada-lhomme','paradigme',
   'gentleman-givenchy','gentleman-reserve-privee','gentleman-society','pi','gentleman-boisee',
   'born-in-roma-uomo','born-in-roma-intense','valentino-uomo','valentino-uomo-noir',
-  'gucci-guilty','gucci-guilty-elixir','gucci-intense-oud','gucci-guilty-black','gucci-by-gucci',
   'dylan-blue','pour-homme-versace','oud-noir','dreamer','eau-fraiche',
   'spicebomb','spicebomb-extreme','nightvision',
   'green-irish-tweed','silver-mountain-water',
-  'greenley','layton','pegasus','herod','percival',
-  'h24','voyage-dhermes','un-jardin-sur-le-nil',
-  'colonia',
-  'fahrenheit-le-parfum'
+  'greenley','layton','pegasus','herod','percival'
 )
 GROUP BY p.id, p.name
 ORDER BY p.name;

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import PerfumeCard from "@/components/perfume/perfume-card";
+import PerfumeWall from "@/components/perfume/PerfumeWall";
 import SearchBar from "@/components/ui/search-bar";
 import FilterSidebar from "@/components/perfume/filter-sidebar";
 import {
@@ -19,9 +19,9 @@ export default function PerfumesPage({ searchParams }: PerfumesPageProps) {
   return (
     <Suspense
       fallback={
-        <p className="container-page px-6 py-20 text-center text-gray-500">
-          A carregar perfumes...
-        </p>
+        <div className="container-page px-6 py-20">
+          <p className="text-center text-gray-500">A carregar perfumes...</p>
+        </div>
       }
     >
       <PerfumesContent searchParams={searchParams} />
@@ -88,7 +88,7 @@ async function PerfumesContent({ searchParams }: PerfumesPageProps) {
 
         {/* Conteúdo principal */}
         <div className="mt-6 lg:mt-0">
-          <header className="mb-6">
+          <header className="mb-8">
             <h1 className="font-display text-4xl font-semibold tracking-tight text-black md:text-5xl">
               {filters.q ? `Resultados para "${filters.q}"` : "Todos os perfumes"}
             </h1>
@@ -106,29 +106,16 @@ async function PerfumesContent({ searchParams }: PerfumesPageProps) {
           </div>
 
           {results.length > 0 ? (
-            <div className="grid-perfumes">
-              {results.map((perfume) => (
-                <PerfumeCard
-                  key={perfume.id}
-                  perfume={perfume}
-                  isLoggedIn={Boolean(user)}
-                />
-              ))}
-            </div>
+            <PerfumeWall perfumes={results} isLoggedIn={Boolean(user)} itemsPerShelf={5} />
           ) : (
-            <div className="mt-16 text-center">
-              <p className="font-display text-2xl text-black">
-                Nenhum perfume encontrado
-              </p>
+            <div className="mt-16 text-center animate-reveal">
+              <p className="font-display text-2xl text-black">Nenhum perfume encontrado</p>
               <p className="mt-2 text-gray-500">
                 {hasFilters
                   ? "Tente ajustar os filtros ou limpar a pesquisa."
                   : "Experimente outro nome ou marca."}
               </p>
-              <Link
-                href="/perfumes"
-                className="mt-6 btn-primary"
-              >
+              <Link href="/perfumes" className="mt-6 btn-primary">
                 {hasFilters ? "Limpar filtros" : "Ver todos os perfumes"}
               </Link>
             </div>
