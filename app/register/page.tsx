@@ -1,6 +1,6 @@
 import Link from "next/link";
-import AuthCard from "@/components/auth/AuthCard";
-import RegisterForm from "@/components/auth/RegisterForm";
+import AuthCard from "@/components/auth/auth-card";
+import RegisterForm from "@/components/auth/register-form";
 
 export default function RegisterPage() {
   return (
@@ -12,7 +12,7 @@ export default function RegisterPage() {
           Já possui conta?{" "}
           <Link
             href="/login"
-            className="font-medium text-amber transition hover:text-amber-dark"
+            className="font-medium text-ink underline underline-offset-2 transition hover:text-smoke"
           >
             Entrar
           </Link>

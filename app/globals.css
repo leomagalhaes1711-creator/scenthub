@@ -1,33 +1,547 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf5ec;
-  --foreground: #1f1a17;
-  --gradient-from: #faf5ec;
-  --gradient-to: #f5bf82;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
 }
 
 @theme inline {
-  /* Cores da marca */
-  --color-cream: #faf5ec;
-  --color-sand: #eadfcb;
-  --color-ink: #1f1a17;
-  --color-muted: #6b5f55;
-  --color-amber: #b7791f;
-  --color-amber-dark: #8a5a14;
+  /* Paleta minimalista - preto, branco, cinzas */
+  --color-white: #ffffff;
+  --color-black: #0a0a0a;
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #404040;
+  --color-gray-800: #262626;
+  --color-gray-900: #171717;
+
+  /* Semânticos */
+  --color-bg: var(--color-white);
+  --color-bg-muted: var(--color-gray-50);
+  --color-border: var(--color-gray-200);
+  --color-border-strong: var(--color-gray-300);
+  --color-text: var(--color-black);
+  --color-text-muted: var(--color-gray-500);
+  --color-text-subtle: var(--color-gray-400);
+  --color-focus: var(--color-black);
 
   /* Tipografia */
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-bricolage);
+
+  /* Espaçamento */
+  --space-xs: 0.25rem;   /* 4px */
+  --space-sm: 0.5rem;    /* 8px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+  --space-2xl: 3rem;     /* 48px */
+  --space-3xl: 4rem;     /* 64px */
+
+  /* Border radius */
+  --radius-sm: 0.25rem;  /* 4px */
+  --radius-md: 0.5rem;   /* 8px */
+  --radius-lg: 0.75rem;  /* 12px */
+  --radius-xl: 1rem;     /* 16px */
+
+  /* Sombras minimalistas */
+  --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.03);
+  --shadow-md: 0 4px 8px rgba(10, 10, 10, 0.05);
+  --shadow-lg: 0 12px 24px rgba(10, 10, 10, 0.06);
 }
 
-body {
-  background-color: var(--background);
-  background-image: linear-gradient(
-    180deg,
-    var(--gradient-from),
-    var(--gradient-to)
-  );
-  background-attachment: fixed;
-  color: var(--foreground);
+@utility container-page {
+  @apply mx-auto max-w-6xl px-6 md:px-12;
+}
+
+@utility section-base {
+  @apply py-16 md:py-24;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+/* ===== TIPOGRAFIA ===== */
+@utility text-display-1 {
+  @apply font-display text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.02] text-balance;
+}
+@utility text-display-2 {
+  @apply font-display text-3xl md:text-4xl font-semibold tracking-tight leading-[1.05];
+}
+@utility text-display-3 {
+  @apply font-display text-2xl md:text-3xl font-semibold tracking-tight leading-[1.1];
+}
+@utility text-heading {
+  @apply font-display text-xl md:text-2xl font-semibold tracking-tight leading-[1.15];
+}
+@utility text-body {
+  @apply font-sans text-base leading-[1.65];
+}
+@utility text-body-lg {
+  @apply font-sans text-lg leading-[1.6];
+}
+@utility text-small {
+  @apply font-sans text-sm leading-[1.55];
+}
+@utility text-caption {
+  @apply font-sans text-xs font-medium leading-[1.45] tracking-wide uppercase;
+}
+
+/* ===== ANIMAÇÕES - Sutis ===== */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-reveal {
+  animation: fade-in-up 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-reveal-delay-1 { animation-delay: 80ms; }
+.animate-reveal-delay-2 { animation-delay: 160ms; }
+.animate-reveal-delay-3 { animation-delay: 240ms; }
+.animate-reveal-delay-4 { animation-delay: 320ms; }
+
+.animate-fade-in {
+  animation: fade-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal,
+  .animate-reveal-delay-1,
+  .animate-reveal-delay-2,
+  .animate-reveal-delay-3,
+  .animate-reveal-delay-4,
+  .animate-fade-in {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== FOCUS ===== */
+*:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-focus), 0 0 0 4px var(--color-bg);
+}
+
+/* ===== SKELETONS ===== */
+.skeleton {
+  background-color: var(--color-gray-200);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton-text {
+  height: 1rem;
+  background-color: var(--color-gray-200);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  border-radius: var(--radius-md);
+  width: 75%;
+}
+
+.skeleton-text-short {
+  height: 1rem;
+  background-color: var(--color-gray-200);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  border-radius: var(--radius-md);
+  width: 50%;
+}
+
+.skeleton-title {
+  height: 2rem;
+  background-color: var(--color-gray-200);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  border-radius: var(--radius-md);
+  width: 33%;
+}
+
+.skeleton-image {
+  aspect-ratio: 4/5;
+  background-color: var(--color-gray-200);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  border-radius: var(--radius-xl);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ===== LAYOUT ===== */
+.container-page {
+  @apply mx-auto max-w-6xl px-6 md:px-12;
+}
+
+.section-base {
+  @apply py-16 md:py-24;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.grid-perfumes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .grid-perfumes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-perfumes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ===== PERFUME WALL SHELF - Responsive Grid ===== */
+.perfume-shelf {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 480px) {
+  .perfume-shelf {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .perfume-shelf {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .perfume-shelf {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .perfume-shelf {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.section-header {
+  @apply mb-12 md:mb-16 flex items-baseline justify-between gap-4;
+}
+
+.section-title {
+  @apply text-display-2 text-black;
+}
+
+.section-link {
+  @apply text-small font-medium text-black underline underline-offset-4 hover:text-gray-500 transition-colors;
+}
+
+/* ===== CARD PERFUME - Minimalista ===== */
+.card-perfume {
+  display: block;
+}
+
+.card-perfume-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-gray-100);
+}
+
+.card-perfume-image img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms;
+}
+
+.card-perfume:hover .card-perfume-image img {
+  transform: scale(1.03);
+}
+
+.card-perfume-image .bottle-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card-perfume-info {
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.card-perfume-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-black);
+  transition: color 0.2s;
+}
+
+.card-perfume:hover .card-perfume-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.card-perfume-brand {
+  margin-top: 0.25rem;
+  @apply text-small text-gray-500;
+}
+
+.card-perfume-rating {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  @apply text-small text-gray-500;
+}
+
+/* ===== BOTÕES ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1.5rem;
+  @apply text-small font-medium text-white bg-black transition-all duration-200;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: 1px solid var(--color-black);
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--color-black);
+}
+
+.btn-primary:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-focus), 0 0 0 4px var(--color-bg);
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1.5rem;
+  @apply text-small font-medium text-black transition-all duration-200;
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-gray-100);
+  border-color: var(--color-border-strong);
+}
+
+.btn-secondary:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-focus), 0 0 0 4px var(--color-bg);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-lg);
+  padding: 0.5rem 1rem;
+  @apply text-small font-medium text-gray-500 transition-colors;
+  background: transparent;
+  border: none;
+}
+
+.btn-ghost:hover {
+  color: var(--color-black);
+  background-color: var(--color-gray-100);
+}
+
+.btn-ghost:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-focus), 0 0 0 4px var(--color-bg);
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+  @apply text-gray-500 transition-colors;
+  background: transparent;
+  border: none;
+}
+
+.btn-icon:hover {
+  color: var(--color-black);
+  background-color: var(--color-gray-100);
+}
+
+.btn-icon:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-focus), 0 0 0 4px var(--color-bg);
+}
+
+/* ===== INPUTS ===== */
+.input-base {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  padding: 0.75rem 1rem;
+  color: var(--color-black);
+  transition: border-color 200ms, box-shadow 200ms;
+}
+
+.input-base::placeholder {
+  color: var(--color-gray-400);
+}
+
+.input-base:focus {
+  border-color: var(--color-black);
+  box-shadow: 0 0 0 2px var(--color-black);
+  outline: none;
+}
+
+.input-base:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.label-base {
+  margin-bottom: 0.5rem;
+  display: block;
+  @apply text-small font-medium text-black;
+}
+
+/* ===== NAV ===== */
+.nav-link {
+  @apply text-small font-medium text-black underline underline-offset-4 hover:text-gray-500 transition-colors;
+}
+
+.nav-link-active {
+  @apply text-black font-semibold;
+}
+
+/* ===== SCROLLBAR ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-300);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-gray-400);
+}
+
+/* ===== PERFUME IMAGE ===== */
+.perfume-image-container {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-gray-100);
+}
+
+.perfume-image-container img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.perfume-image-container:hover img {
+  transform: scale(1.03);
+}
+
+/* ===== FAVORITE BUTTON ===== */
+.favorite-button {
+  @apply p-2 rounded-full bg-white/90 text-gray-400 hover:text-red-500 hover:bg-white transition-all duration-200 shadow-sm border border-gray-200;
+}
+
+/* ===== RATING BADGE ===== */
+.rating-badge {
+  @apply absolute bottom-2 left-2 z-10 flex items-center gap-1 px-2 py-1 rounded-full bg-black/70 text-white text-xs font-medium;
+}
+
+/* ===== REVIEWS ===== */
+.review-section {
+  @apply border-t border-gray-200 pt-8;
+}
+
+.comment-item {
+  @apply border-t border-gray-200 pt-6;
+}
+
+.comment-form {
+  @apply border-t border-gray-200 pt-6;
+}
+
+/* ===== UTILIDADES ===== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
