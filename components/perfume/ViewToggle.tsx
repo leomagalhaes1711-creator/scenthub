@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-type ViewMode = "shelf" | "record";
+type ViewMode = "shelf" | "record" | "shelf-interactive";
 
 interface ViewToggleProps {
   /** Default view mode */
@@ -12,7 +12,7 @@ interface ViewToggleProps {
 }
 
 /**
- * View toggle component for switching between shelf and record wall views
+ * View toggle component for switching between shelf, record wall, and interactive shelf views
  * Persists preference in localStorage
  */
 export default function ViewToggle({
@@ -27,8 +27,8 @@ export default function ViewToggle({
     setMounted(true);
     try {
       const stored = localStorage.getItem("parfymer-view-mode");
-      if (stored === "shelf" || stored === "record") {
-        setMode(stored);
+      if (stored === "shelf" || stored === "record" || stored === "shelf-interactive") {
+        setMode(stored as ViewMode);
       }
     } catch {
       // Ignore localStorage errors
@@ -49,7 +49,10 @@ export default function ViewToggle({
     return (
       <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-200 p-1" role="group" aria-label="Visualização" aria-hidden="true">
         <button type="button" className="px-3 py-1.5 rounded-md text-sm font-medium text-gray-400 cursor-not-allowed" disabled>
-          Prateleiras
+          Lista
+        </button>
+        <button type="button" className="px-3 py-1.5 rounded-md text-sm font-medium text-gray-400 cursor-not-allowed" disabled>
+          Estante
         </button>
         <button type="button" className="px-3 py-1.5 rounded-md text-sm font-medium text-gray-400 cursor-not-allowed" disabled>
           Discos
@@ -70,7 +73,19 @@ export default function ViewToggle({
         }`}
         aria-pressed={mode === "shelf"}
       >
-        Prateleiras
+        Lista
+      </button>
+      <button
+        type="button"
+        onClick={() => handleModeChange("shelf-interactive")}
+        className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+          mode === "shelf-interactive"
+            ? "bg-black text-white"
+            : "text-gray-600 hover:text-black hover:bg-gray-100"
+        }`}
+        aria-pressed={mode === "shelf-interactive"}
+      >
+        Estante
       </button>
       <button
         type="button"

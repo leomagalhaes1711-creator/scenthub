@@ -1,5 +1,5 @@
-export const dynamic = 'force-dynamic';
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import HeroStage from "@/components/home/hero-stage";
 import PerfumeSection from "@/components/perfume/perfume-section";
@@ -10,6 +10,9 @@ import {
 } from "@/lib/queries/perfumes";
 
 async function HomeContent() {
+  // Force dynamic rendering to avoid Date.now() prerendering issue
+  headers();
+
   const [heroItems, popular, topRated] = await Promise.all([
     getHeroItems(),
     getPopularPerfumes(),

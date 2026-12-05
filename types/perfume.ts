@@ -1,5 +1,11 @@
 import type { NoteCategory } from "@/types/note";
 
+export interface PerfumeNotes {
+  top: NoteCategory[];
+  heart: NoteCategory[];
+  base: NoteCategory[];
+}
+
 export interface Perfume {
   id: string;
   name: string;
@@ -13,4 +19,5 @@ export interface Perfume {
   ratingCount: number;
   liquidCategory: NoteCategory | null;
   liquidColor: string;
+  notes?: PerfumeNotes; // Notas olfativas (opcional)
 }

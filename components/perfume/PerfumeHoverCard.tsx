@@ -240,7 +240,7 @@ export default function PerfumeHoverCard({
 
           {/* Info */}
           <div className="space-y-3 text-center">
-            <p className="font-display text-xl font-semibold text-black leading-tight">
+            <p className="font-display-alt text-xl font-semibold text-black leading-tight tabular-nums">
               {perfume.name}
             </p>
             <p className="text-small text-gray-500">{perfume.brand}</p>
@@ -269,6 +269,63 @@ export default function PerfumeHoverCard({
               <p className="text-small text-gray-600 leading-relaxed text-left mt-2">
                 {perfume.description}
               </p>
+            )}
+
+            {/* Olfactory Notes */}
+            {perfume.notes && (
+              <div className="mt-4 pt-4 border-t border-gray-100 animate-reveal">
+                <h4 className="text-small font-medium text-gray-500 text-left mb-3">Pirâmide Olfativa</h4>
+                <div className="space-y-2">
+                  {perfume.notes.top.length > 0 && (
+                    <div className="text-left">
+                      <span className="text-caption text-gray-400">Topo</span>
+                      <div className="flex flex-wrap gap-1 mt-1">
+                        {perfume.notes.top.map((note, idx) => (
+                          <span
+                            key={`${note}-${idx}`}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-gray-700 bg-gray-100 border border-gray-200"
+                          >
+                            <span className="h-1 w-1 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[note] }} />
+                            {note}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {perfume.notes.heart.length > 0 && (
+                    <div className="text-left">
+                      <span className="text-caption text-gray-400">Coração</span>
+                      <div className="flex flex-wrap gap-1 mt-1">
+                        {perfume.notes.heart.map((note, idx) => (
+                          <span
+                            key={`${note}-${idx}`}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-gray-700 bg-gray-100 border border-gray-200"
+                          >
+                            <span className="h-1 w-1 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[note] }} />
+                            {note}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {perfume.notes.base.length > 0 && (
+                    <div className="text-left">
+                      <span className="text-caption text-gray-400">Base</span>
+                      <div className="flex flex-wrap gap-1 mt-1">
+                        {perfume.notes.base.map((note, idx) => (
+                          <span
+                            key={`${note}-${idx}`}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-gray-700 bg-gray-100 border border-gray-200"
+                          >
+                            <span className="h-1 w-1 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[note] }} />
+                            {note}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
             )}
 
             {/* CTA */}

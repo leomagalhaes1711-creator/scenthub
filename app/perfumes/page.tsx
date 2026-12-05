@@ -46,9 +46,18 @@ function parseFilters(raw: Record<string, string | string[] | undefined>): Perfu
   };
 }
 
+function parseViewMode(raw: Record<string, string | string[] | undefined>): "shelf" | "record" | "shelf-interactive" {
+  const view = raw["view"];
+  const viewStr = Array.isArray(view) ? view[0] : view;
+  if (viewStr === "record") return "record";
+  if (viewStr === "shelf-interactive") return "shelf-interactive";
+  return "shelf";
+}
+
 async function PerfumesContent({ searchParams }: PerfumesPageProps) {
   const rawFilters = await searchParams;
   const filters = parseFilters(rawFilters);
+  const viewMode = parseViewMode(rawFilters);
   const [results, brands] = await Promise.all([
     searchPerfumesFiltered(filters),
     getBrands(),
@@ -108,6 +117,7 @@ async function PerfumesContent({ searchParams }: PerfumesPageProps) {
             perfumes={results}
             isLoggedIn={Boolean(user)}
             hasFilters={hasFilters}
+            initialViewMode={viewMode}
           />
         </div>
       </div>

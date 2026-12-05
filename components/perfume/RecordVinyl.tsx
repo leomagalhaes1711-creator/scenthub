@@ -312,13 +312,14 @@ export default function RecordVinyl({
           dominant-baseline="middle"
           fill={labelTextColor}
         >
-          {/* Perfume name */}
+          {/* Perfume name - use Playfair Display for better numerals */}
           <text
             x={radius}
             y={radius - size * 0.035}
             fontSize={labelFontSize}
             fontWeight="600"
             letterSpacing="0.02em"
+            fontFamily="'Playfair Display', serif"
             style={{ maxWidth: labelRadius * 1.8 }}
           >
             {perfume.name.length > 18 ? perfume.name.slice(0, 16) + "…" : perfume.name}
@@ -374,11 +375,11 @@ export default function RecordVinyl({
       {/* Expanded state overlay - handled by parent via PerfumeHoverCard pattern */}
       {isExpanded && (
         <div
-          className="absolute inset-0 z-10 flex items-center justify-center"
+          className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6"
           style={{
-            background: "rgba(255,255,255,0.95)",
+            background: "rgba(255,255,255,0.98)",
             borderRadius: "50%",
-            backdropFilter: "blur(4px)",
+            backdropFilter: "blur(8px)",
           }}
           onClick={(e) => e.stopPropagation()}
         >
@@ -388,13 +389,85 @@ export default function RecordVinyl({
               e.stopPropagation();
               onClose?.();
             }}
-            className="p-2 rounded-full bg-white/90 text-gray-400 hover:text-black hover:bg-white transition-colors shadow-sm border border-gray-200"
+            className="absolute top-4 right-4 p-2 rounded-full bg-white/90 text-gray-400 hover:text-black hover:bg-white transition-colors shadow-sm border border-gray-200"
             aria-label="Fechar detalhes"
           >
             <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
+
+          <div className="text-center max-w-[200px]">
+            <p className="font-display-alt text-lg font-semibold text-black leading-tight mb-1 tabular-nums">
+              {perfume.name}
+            </p>
+            <p className="text-small text-gray-500 mb-4">{perfume.brand}</p>
+
+            {/* Olfactory Notes */}
+            {perfume.notes && (
+              <div className="space-y-3 text-left animate-fade-in">
+                {perfume.notes.top.length > 0 && (
+                  <div>
+                    <span className="text-caption text-gray-400 block mb-1">Topo</span>
+                    <div className="flex flex-wrap gap-1">
+                      {perfume.notes.top.map((note, idx) => (
+                        <span
+                          key={`${note}-${idx}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-gray-700 bg-gray-100 border border-gray-200"
+                        >
+                          <span className="h-1 w-1 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[note] }} />
+                          {note}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {perfume.notes.heart.length > 0 && (
+                  <div>
+                    <span className="text-caption text-gray-400 block mb-1">Coração</span>
+                    <div className="flex flex-wrap gap-1">
+                      {perfume.notes.heart.map((note, idx) => (
+                        <span
+                          key={`${note}-${idx}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-gray-700 bg-gray-100 border border-gray-200"
+                        >
+                          <span className="h-1 w-1 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[note] }} />
+                          {note}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {perfume.notes.base.length > 0 && (
+                  <div>
+                    <span className="text-caption text-gray-400 block mb-1">Base</span>
+                    <div className="flex flex-wrap gap-1">
+                      {perfume.notes.base.map((note, idx) => (
+                        <span
+                          key={`${note}-${idx}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-gray-700 bg-gray-100 border border-gray-200"
+                        >
+                          <span className="h-1 w-1 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[note] }} />
+                          {note}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <a
+              href={`/perfumes/${perfume.id}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onClose?.();
+              }}
+              className="mt-4 inline-block w-full btn-primary"
+            >
+              Ver detalhes
+            </a>
+          </div>
         </div>
       )}
 
