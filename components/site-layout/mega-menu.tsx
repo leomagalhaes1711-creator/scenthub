@@ -156,7 +156,7 @@ export default function MegaMenu() {
       );
     }
 
-    // Fallback: elegant gradient placeholder
+    // Fallback: elegant gradient placeholder using PARFYMER palette
     const gradients: Record<string, string> = {
       feminino: "linear-gradient(135deg, #f5e6e8 0%, #e8d5da 100%)",
       masculino: "linear-gradient(135deg, #d8e8f0 0%, #c5d8e8 100%)",

@@ -7,6 +7,7 @@ import type { User } from "@supabase/supabase-js";
 import AuthLinks from "@/components/site-layout/auth-links";
 import MegaMenu from "@/components/site-layout/mega-menu";
 import { createClient } from "@/lib/supabase/client";
+import { Logo } from "@/components/brand";
 
 const links = [
   { href: "/favorites", label: "Favoritos" },
@@ -48,14 +49,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-sm" role="banner">
       <nav className="flex h-[72px] items-center justify-between px-6 md:px-12" aria-label="Navegação principal">
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          className="font-display text-2xl font-semibold tracking-tight text-black focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white rounded-md px-2 -mx-2"
-          aria-label="ScentHub - Página inicial"
-        >
-          ScentHub
-        </Link>
+        <Logo href="/" size="md" showTagline={false} ariaLabel="PARFYMER - Página inicial" />
 
         {/* Menu para ecrãs grandes */}
         <div className="hidden items-center gap-6 md:flex" role="navigation" aria-label="Navegação principal">

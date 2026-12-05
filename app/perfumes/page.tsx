@@ -1,7 +1,6 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import PerfumeWall from "@/components/perfume/PerfumeWall";
+import PerfumesContentClient from "@/components/perfume/PerfumesContentClient";
 import SearchBar from "@/components/ui/search-bar";
 import FilterSidebar from "@/components/perfume/filter-sidebar";
 import {
@@ -105,21 +104,11 @@ async function PerfumesContent({ searchParams }: PerfumesPageProps) {
             <SearchBar defaultValue={filters.q ?? ""} />
           </div>
 
-          {results.length > 0 ? (
-            <PerfumeWall perfumes={results} isLoggedIn={Boolean(user)} itemsPerShelf={5} />
-          ) : (
-            <div className="mt-16 text-center animate-reveal">
-              <p className="font-display text-2xl text-black">Nenhum perfume encontrado</p>
-              <p className="mt-2 text-gray-500">
-                {hasFilters
-                  ? "Tente ajustar os filtros ou limpar a pesquisa."
-                  : "Experimente outro nome ou marca."}
-              </p>
-              <Link href="/perfumes" className="mt-6 btn-primary">
-                {hasFilters ? "Limpar filtros" : "Ver todos os perfumes"}
-              </Link>
-            </div>
-          )}
+          <PerfumesContentClient
+            perfumes={results}
+            isLoggedIn={Boolean(user)}
+            hasFilters={hasFilters}
+          />
         </div>
       </div>
     </main>

@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Cormorant_Garamond, IBM_Plex_Sans } from "next/font/google";
 import Navbar from "@/components/site-layout/navbar";
 import Footer from "@/components/site-layout/footer";
 import "./globals.css";
 
-const instrument = Instrument_Sans({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-display",
+  display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "ScentHub | Descubra o seu próximo perfume",
+  title: "PARFYMER | Descubra o seu próximo perfume",
   description:
     "Descubra perfumes, explore as suas notas olfativas e partilhe a sua opinião.",
 };
@@ -27,7 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt">
-      <body className={`${instrument.variable} ${bricolage.variable} flex min-h-screen flex-col font-sans antialiased`}> 
+      <body className={`${cormorant.variable} ${ibmPlexSans.variable} flex min-h-screen flex-col font-sans antialiased`}>
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { Logo } from "@/components/brand";
 
 export default function Footer() {
   const [year, setYear] = useState<number>(() => {
@@ -20,9 +21,7 @@ export default function Footer() {
       <div className="container-page py-12 md:py-16">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-sm">
-            <p className="font-display text-2xl font-semibold text-black">
-              ScentHub
-            </p>
+            <Logo size="md" showTagline={true} />
             <p className="mt-2 text-small text-gray-500">
               Projeto de estudo, sem fins comerciais. As marcas e os nomes dos
               perfumes pertencem aos seus respectivos donos.
@@ -51,7 +50,7 @@ export default function Footer() {
           </nav>
 
           <p className="text-caption text-gray-400 text-center md:text-right">
-            © {year} ScentHub. Todos os direitos reservados.
+            © {year} PARFYMER. Todos os direitos reservados.
           </p>
         </div>
       </div>
