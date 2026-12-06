@@ -39,10 +39,14 @@
   --color-warning: #B45309;
 
   /* ===== 4. TYPOGRAPHY SYSTEM ===== */
-  /* 4.1 Font Families */
-  --font-display: 'Cormorant Garamond', serif;
-  --font-body: 'Helvetica Neue', sans-serif;
-  --font-alt: 'Bodoni Moda', serif;
+  /* 4.1 Font Families - PARFYMER Design System */
+  /* Playfair Display: Elegant editorial serif for headlines & logo */
+  /* Fraunces: Sophisticated display serif with beautiful numerals for perfume names & numbers */
+  /* IBM Plex Sans: Clean humanist sans for body & UI */
+  --font-display: var(--font-playfair);
+  --font-display-alt: var(--font-fraunces);
+  --font-body: var(--font-ibm-plex);
+  --font-alt: var(--font-playfair);
 
   /* 4.2 Type Scale - Desktop sizes (mobile handled via responsive utilities) */
   --text-display-1: 4.5rem;    /* 72px */
@@ -352,6 +356,11 @@ a:focus-visible,
   font-family: var(--font-display);
 }
 
+@utility font-display-alt {
+  font-family: var(--font-display-alt);
+  font-variant-numeric: lining-nums;
+}
+
 @utility font-body {
   font-family: var(--font-body);
 }
@@ -488,9 +497,11 @@ a:focus-visible,
   border: 1px solid var(--color-black-soft);
 }
 
-@utility btn-primary-hover:hover {
-  background-color: var(--color-black-soft);
-  opacity: 0.9;
+@utility btn-primary-hover {
+  &:hover {
+    background-color: var(--color-black-soft);
+    opacity: 0.9;
+  }
 }
 
 @utility btn-secondary {
@@ -500,9 +511,11 @@ a:focus-visible,
   border: 1px solid var(--color-border);
 }
 
-@utility btn-secondary-hover:hover {
-  background-color: var(--color-bg-muted);
-  border-color: var(--color-border-strong);
+@utility btn-secondary-hover {
+  &:hover {
+    background-color: var(--color-bg-muted);
+    border-color: var(--color-border-strong);
+  }
 }
 
 @utility btn-ghost {
@@ -513,9 +526,11 @@ a:focus-visible,
   padding: 10px 16px;
 }
 
-@utility btn-ghost-hover:hover {
-  color: var(--color-black-soft);
-  background-color: var(--color-bg-muted);
+@utility btn-ghost-hover {
+  &:hover {
+    color: var(--color-black-soft);
+    background-color: var(--color-bg-muted);
+  }
 }
 
 @utility btn-icon {
@@ -524,9 +539,11 @@ a:focus-visible,
   border-radius: var(--radius-full);
 }
 
-@utility btn-disabled:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+@utility btn-disabled {
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
 }
 
 /* Inputs */
@@ -542,19 +559,25 @@ a:focus-visible,
               box-shadow var(--duration-fast-plus) var(--ease-out);
 }
 
-@utility input-base-focus:focus {
-  outline: none;
-  border-color: var(--color-black-soft);
-  box-shadow: var(--shadow-focus);
+@utility input-base-focus {
+  &:focus {
+    outline: none;
+    border-color: var(--color-black-soft);
+    box-shadow: var(--shadow-focus);
+  }
 }
 
-@utility input-base-placeholder::placeholder {
-  color: var(--color-text-muted);
+@utility input-base-placeholder {
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
 }
 
-@utility input-base-disabled:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+@utility input-base-disabled {
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }
 
 @utility label-base {
@@ -566,12 +589,14 @@ a:focus-visible,
 
 /* Cards */
 @utility card-perfume {
-  @apply block text-decoration-none text-inherit;
+  @apply block no-underline text-inherit;
   transition: transform var(--duration-base) var(--ease-smooth);
 }
 
-@utility card-perfume-hover:hover {
-  transform: translateY(-4px);
+@utility card-perfume-hover {
+  &:hover {
+    transform: translateY(-4px);
+  }
 }
 
 @utility card-perfume-image {
@@ -586,8 +611,10 @@ a:focus-visible,
   transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@utility card-perfume-hover-img:hover {
-  transform: scale(1.03);
+@utility card-perfume-hover-img {
+  &:hover {
+    transform: scale(1.03);
+  }
 }
 
 @utility card-perfume-info {
@@ -602,11 +629,13 @@ a:focus-visible,
   transition: color var(--duration-fast) var(--ease-out);
 }
 
-@utility card-perfume-name-hover:hover {
-  color: var(--color-stone-beige);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+@utility card-perfume-name-hover {
+  &:hover {
+    color: var(--color-stone-beige);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
 }
 
 @utility card-perfume-brand {
@@ -634,8 +663,10 @@ a:focus-visible,
   transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@utility perfume-image-container-hover-img:hover {
-  transform: scale(1.03);
+@utility perfume-image-container-hover-img {
+  &:hover {
+    transform: scale(1.03);
+  }
 }
 
 /* Hero Image */
@@ -706,9 +737,11 @@ a:focus-visible,
   box-shadow: var(--shadow-xs);
 }
 
-@utility favorite-button-hover:hover {
-  color: var(--color-error);
-  background-color: var(--color-white);
+@utility favorite-button-hover {
+  &:hover {
+    color: var(--color-error);
+    background-color: var(--color-white);
+  }
 }
 
 @utility favorite-button-active {
@@ -723,8 +756,10 @@ a:focus-visible,
   color: var(--color-text-primary);
 }
 
-@utility nav-link-hover:hover {
-  color: var(--color-text-secondary);
+@utility nav-link-hover {
+  &:hover {
+    color: var(--color-text-secondary);
+  }
 }
 
 @utility nav-link-active {
@@ -743,8 +778,10 @@ a:focus-visible,
   @apply nav-link;
 }
 
-@utility section-link-hover:hover {
-  color: var(--color-text-secondary);
+@utility section-link-hover {
+  &:hover {
+    color: var(--color-text-secondary);
+  }
 }
 
 /* Reviews */
@@ -900,8 +937,10 @@ a:focus-visible,
   @apply text-center p-4 transition-transform-spring;
 }
 
-@utility category-card-hover:hover {
-  transform: translateY(-4px);
+@utility category-card-hover {
+  &:hover {
+    transform: translateY(-4px);
+  }
 }
 
 @utility category-image {

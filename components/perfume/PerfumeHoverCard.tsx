@@ -5,8 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { Variants, Transition } from "framer-motion";
 import { CATEGORY_COLORS } from "@/lib/liquid";
 import type { NoteCategory } from "@/types/note";
-import type { Perfume } from "@/types/perfume";
+import type { Perfume, PerfumeNotes } from "@/types/perfume";
 import PerfumeImage from "@/components/perfume/perfume-image";
+import NoteImage from "@/components/perfume/NoteImage";
 
 interface PerfumeHoverCardProps {
   perfume: Perfume;
@@ -271,6 +272,11 @@ export default function PerfumeHoverCard({
               </p>
             )}
 
+            {/* Olfactory Pyramid */}
+            {perfume.notes && (
+              <OlfactoryPyramid notes={perfume.notes} />
+            )}
+
             {/* CTA */}
             <a
               href={`/perfumes/${perfume.id}`}
@@ -308,4 +314,48 @@ function getArrowPosition(position: Position) {
     case "bottom":
       return { top: "-6px", left: "50%", transform: "translateX(-50%) rotate(45deg)" };
   }
+}
+
+function OlfactoryPyramid({ notes }: { notes: PerfumeNotes }) {
+  const tiers: Array<{ label: string; key: keyof PerfumeNotes; color: string }> = [
+    { label: "Topo", key: "top", color: "#e36a8d" },
+    { label: "Coração", key: "heart", color: "#8c5a3c" },
+    { label: "Base", key: "base", color: "#e08a1e" },
+  ];
+
+  return (
+    <div className="mt-4 pt-4 border-t border-gray-100 animate-fade-in">
+      <h4 className="text-small font-medium text-gray-500 mb-3 text-center">Pirâmide Olfativa</h4>
+      <div className="space-y-3">
+        {tiers.map(({ label, key, color }) => {
+          const tierNotes = notes[key];
+          if (!tierNotes || tierNotes.length === 0) return null;
+
+          return (
+            <div key={key} className="space-y-2">
+              <div className="flex items-center gap-2 text-caption text-gray-400">
+                <span className="w-14 text-right font-mono">{label}</span>
+                <span className="h-0.5 flex-1" style={{ backgroundColor: color }} />
+              </div>
+              <div className="flex flex-wrap gap-2 justify-center ml-16">
+                {tierNotes.map((noteItem, idx) => (
+                  <div key={`${noteItem.id}-${idx}`} className="flex items-center gap-1.5 group">
+                    <NoteImage
+                      name={noteItem.name}
+                      category={noteItem.category}
+                      imageUrl={noteItem.imageUrl}
+                      size="sm"
+                    />
+                    <span className="text-xs font-medium text-gray-700 group-hover:underline transition-colors">
+                      {noteItem.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }

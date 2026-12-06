@@ -10,7 +10,8 @@ export type NoteCategory =
   | "Âmbar"
   | "Aquático"
   | "Verde"
-  | "Fumado";
+  | "Fumado"
+  | "Frutado";
 
 export interface Note {
   id: string;

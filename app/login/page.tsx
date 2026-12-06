@@ -7,7 +7,7 @@ export default function LoginPage() {
   return (
     <AuthCard
       title="Entrar"
-      subtitle="Bem-vindo de volta ao ScentHub."
+      subtitle="Bem-vindo de volta ao PARFYMER."
       footer={
         <>
           Ainda não tem conta?{" "}

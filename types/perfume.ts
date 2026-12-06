@@ -1,4 +1,4 @@
-import type { NoteCategory } from "@/types/note";
+import type { NoteCategory, NoteType, Note } from "@/types/note";
 
 export interface Perfume {
   id: string;
@@ -13,4 +13,14 @@ export interface Perfume {
   ratingCount: number;
   liquidCategory: NoteCategory | null;
   liquidColor: string;
+  /** Pirâmide olfativa do perfume (opcional - depende da query) */
+  notes?: PerfumeNotes;
 }
+
+export interface PerfumeNotes {
+  top: Note[];
+  heart: Note[];
+  base: Note[];
+}
+
+export type PerfumeNotesByType = Record<NoteType, Note[]>;

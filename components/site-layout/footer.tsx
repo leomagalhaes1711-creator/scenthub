@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-sm">
             <p className="font-display text-2xl font-semibold text-black">
-              ScentHub
+              PARFYMER
             </p>
             <p className="mt-2 text-small text-gray-500">
               Projeto de estudo, sem fins comerciais. As marcas e os nomes dos
@@ -51,7 +51,7 @@ export default function Footer() {
           </nav>
 
           <p className="text-caption text-gray-400 text-center md:text-right">
-            © {year} ScentHub. Todos os direitos reservados.
+            © {year} PARFYMER. Todos os direitos reservados.
           </p>
         </div>
       </div>

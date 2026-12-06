@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import PerfumeBottle from "@/components/perfume/PerfumeBottle";
-import PerfumeHoverCard from "@/components/perfume/PerfumeHoverCard";
 import { useState, type RefObject } from "react";
 import type { Perfume } from "@/types/perfume";
 
@@ -16,15 +15,12 @@ interface PerfumeShelfProps {
  * Shelf row container for perfume bottles
  * - Responsive grid: 1 col (mobile) → 2 col (sm) → 3 col (md) → 4 col (lg) → 5 col (xl)
  * - Staggered animation per bottle
- * - Manages hover card state for bottles in this shelf
  */
 export default function PerfumeShelf({
   perfumes,
   shelfIndex,
   isLoggedIn = false,
 }: PerfumeShelfProps) {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
   // Create refs for each bottle
   const refs = perfumes.map(() => ({ current: null as HTMLElement | null }));
 
@@ -43,24 +39,12 @@ export default function PerfumeShelf({
             key={perfume.id}
             className="shelf-item group"
             role="listitem"
-            onMouseEnter={() => setHoveredIndex(index)}
-            onMouseLeave={() => setHoveredIndex(null)}
-            onFocus={() => setHoveredIndex(index)}
-            onBlur={() => setHoveredIndex(null)}
           >
             <PerfumeBottle
               ref={ref as React.RefObject<HTMLDivElement>}
               perfume={perfume}
               priority={globalIndex < 4}
               index={globalIndex}
-            />
-
-            <PerfumeHoverCard
-              perfume={perfume}
-              triggerRef={ref as React.RefObject<HTMLElement>}
-              isOpen={hoveredIndex === index}
-              onClose={() => setHoveredIndex(null)}
-              position="right"
             />
 
             {/* Bottle info below */}

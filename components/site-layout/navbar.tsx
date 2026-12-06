@@ -52,9 +52,9 @@ export default function Navbar() {
           href="/"
           onClick={() => setOpen(false)}
           className="font-display text-2xl font-semibold tracking-tight text-black focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white rounded-md px-2 -mx-2"
-          aria-label="ScentHub - Página inicial"
+          aria-label="PARFYMER - Página inicial"
         >
-          ScentHub
+          PARFYMER
         </Link>
 
         {/* Menu para ecrãs grandes */}
