@@ -101,71 +101,78 @@ function toPerfume(
 
 // Vai buscar todos os perfumes à base de dados.
 // O resultado fica em cache e só é refeito quando passa o tempo ou há avaliações novas.
-// Se a base de dados estiver vazia, usa dados de desenvolvimento (mock).
+// Fallback para mock data se a base de dados estiver vazia ou indisponível.
 async function getAllPerfumes(): Promise<Perfume[]> {
   "use cache";
   cacheLife("minutes");
   cacheTag("perfumes");
 
-  const supabase = createPublicClient();
+  try {
+    const supabase = createPublicClient();
 
-  const [perfumesResult, statsResult, linksResult] = await Promise.all([
-    supabase
-      .from("perfumes")
-      .select(
-        "id, name, image_url, image_bg, release_year, perfumer, description, brands(name)",
-      )
-      .order("name"),
-    supabase
-      .from("perfume_stats")
-      .select("perfume_id, rating_average, rating_count"),
-    supabase.from("perfume_notes").select("perfume_id, type, notes(name, category)"),
-  ]);
+    const [perfumesResult, statsResult, linksResult] = await Promise.all([
+      supabase
+        .from("perfumes")
+        .select(
+          "id, name, image_url, image_bg, release_year, perfumer, description, brands(name)",
+        )
+        .order("name"),
+      supabase
+        .from("perfume_stats")
+        .select("perfume_id, rating_average, rating_count"),
+      supabase.from("perfume_notes").select("perfume_id, type, notes(name, category)"),
+    ]);
 
-  if (perfumesResult.error) {
-    throw new Error(`Erro ao carregar perfumes: ${perfumesResult.error.message}`);
-  }
-  if (statsResult.error) {
-    throw new Error(`Erro ao carregar avaliações: ${statsResult.error.message}`);
-  }
-  if (linksResult.error) {
-    throw new Error(`Erro ao carregar notas: ${linksResult.error.message}`);
-  }
+    if (perfumesResult.error) {
+      throw new Error(`Erro ao carregar perfumes: ${perfumesResult.error.message}`);
+    }
+    if (statsResult.error) {
+      throw new Error(`Erro ao carregar avaliações: ${statsResult.error.message}`);
+    }
+    if (linksResult.error) {
+      throw new Error(`Erro ao carregar notas: ${linksResult.error.message}`);
+    }
 
-  // Se não há perfumes na base de dados, usa mock data
-  const dbPerfumes = (perfumesResult.data as unknown as PerfumeRow[]) ?? [];
-  if (dbPerfumes.length === 0) {
+    const dbPerfumes = (perfumesResult.data as unknown as PerfumeRow[]) ?? [];
+
+    // Se a base de dados estiver vazia, usar mock data
+    if (dbPerfumes.length === 0) {
+      return mockPerfumes;
+    }
+
+    const statsById = new Map<string, StatsRow>(
+      (statsResult.data as StatsRow[]).map((stats): [string, StatsRow] => [
+        stats.perfume_id,
+        stats,
+      ]),
+    );
+
+    // Agrupa as notas de cada perfume para liquid category e pirâmide olfativa
+    const entriesByPerfume = new Map<string, LiquidEntry[]>();
+    const notesByPerfume = new Map<string, { top: string[]; heart: string[]; base: string[] }>();
+
+    for (const link of linksResult.data as unknown as NoteLinkRow[]) {
+      if (!link.notes) continue;
+
+      // Para liquid category
+      const list = entriesByPerfume.get(link.perfume_id) ?? [];
+      list.push({ type: link.type, category: link.notes.category });
+      entriesByPerfume.set(link.perfume_id, list);
+
+      // Para pirâmide olfativa
+      const notes = notesByPerfume.get(link.perfume_id) ?? { top: [], heart: [], base: [] };
+      notes[link.type].push(link.notes.name);
+      notesByPerfume.set(link.perfume_id, notes);
+    }
+
+    return dbPerfumes.map((row) =>
+      toPerfume(row, statsById.get(row.id), entriesByPerfume.get(row.id) ?? [], notesByPerfume.get(row.id)),
+    );
+  } catch (error) {
+    // Fallback para mock data em caso de erro de conexão
+    console.warn("Falling back to mock perfume data:", error);
     return mockPerfumes;
   }
-
-  const statsById = new Map<string, StatsRow>(
-    (statsResult.data as StatsRow[]).map((stats): [string, StatsRow] => [
-      stats.perfume_id,
-      stats,
-    ]),
-  );
-
-  // Agrupa as notas de cada perfume para liquid category e pirâmide olfativa
-  const entriesByPerfume = new Map<string, LiquidEntry[]>();
-  const notesByPerfume = new Map<string, { top: string[]; heart: string[]; base: string[] }>();
-
-  for (const link of linksResult.data as unknown as NoteLinkRow[]) {
-    if (!link.notes) continue;
-
-    // Para liquid category
-    const list = entriesByPerfume.get(link.perfume_id) ?? [];
-    list.push({ type: link.type, category: link.notes.category });
-    entriesByPerfume.set(link.perfume_id, list);
-
-    // Para pirâmide olfativa
-    const notes = notesByPerfume.get(link.perfume_id) ?? { top: [], heart: [], base: [] };
-    notes[link.type].push(link.notes.name);
-    notesByPerfume.set(link.perfume_id, notes);
-  }
-
-  return dbPerfumes.map((row) =>
-    toPerfume(row, statsById.get(row.id), entriesByPerfume.get(row.id) ?? [], notesByPerfume.get(row.id)),
-  );
 }
 
 // Os que têm mais avaliações (os "populares")
@@ -335,4 +342,53 @@ export async function getSimilarPerfumes(
     )
     .sort((a, b) => b.ratingAverage - a.ratingAverage || b.ratingCount - a.ratingCount)
     .slice(0, limit);
+}
+
+/**
+ * Obtém as notas olfativas de um perfume (topo, coração, base)
+ * Retorna as notas da base de dados ou fallback para mock data
+ */
+export async function getPerfumeNotes(perfumeId: string): Promise<{
+  top: NoteCategory[];
+  heart: NoteCategory[];
+  base: NoteCategory[];
+}> {
+  try {
+    const supabase = createPublicClient();
+
+    const { data, error } = await supabase
+      .from("perfume_notes")
+      .select("type, notes(category)")
+      .eq("perfume_id", perfumeId);
+
+    if (error) {
+      throw new Error(`Erro ao carregar notas: ${error.message}`);
+    }
+
+    if (!data || data.length === 0) {
+      // Fallback para mock data - return empty arrays
+      return { top: [], heart: [], base: [] };
+    }
+
+    const notesByType: Record<NoteType, NoteCategory[]> = {
+      top: [],
+      heart: [],
+      base: [],
+    };
+
+    for (const link of data as unknown as NoteLinkRow[]) {
+      if (link.notes?.category) {
+        notesByType[link.type].push(link.notes.category as NoteCategory);
+      }
+    }
+
+    return {
+      top: notesByType.top,
+      heart: notesByType.heart,
+      base: notesByType.base,
+    };
+  } catch (error) {
+    console.warn("Falling back to mock perfume notes:", error);
+    return { top: [], heart: [], base: [] };
+  }
 }

@@ -305,6 +305,7 @@ export const mockPerfumes: Perfume[] = [
 ];
 
 /**
+<<<<<<< HEAD
  * Get mock perfumes filtered by query
  */
 export function getMockPerfumes(query?: string): Perfume[] {

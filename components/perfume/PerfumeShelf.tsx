@@ -53,7 +53,7 @@ export default function PerfumeShelf({
 
             {/* Bottle info below */}
             <div className="shelf-item-info mt-3 text-center">
-              <h3 className="font-display text-base font-medium text-black leading-snug group-hover:underline group-hover:underline-offset-2 transition-all duration-200">
+              <h3 className="font-display-alt text-base font-medium text-black leading-snug group-hover:underline group-hover:underline-offset-2 transition-all duration-200 tabular-nums">
                 {perfume.name}
               </h3>
               <p className="text-small text-gray-500 mt-0.5">{perfume.brand}</p>

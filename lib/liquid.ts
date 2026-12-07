@@ -12,7 +12,7 @@ export const CATEGORY_COLORS: Record<NoteCategory, string> = {
   Aquático: "#3fa7c9",
   Verde: "#4e9f5b",
   Fumado: "#3a3a40",
-  Frutado: "#d47a2a",
+  Frutado: "#e87d3e",
 };
 
 // Cor para perfumes sem notas

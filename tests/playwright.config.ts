@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Playwright configuration for ScentHub Perfume Wall QA testing
+ * Playwright configuration for PARFYMER Perfume Wall QA testing
  *
  * Run with: npx playwright test
  * Visual regression: npx playwright test --project=chromium --grep @visual

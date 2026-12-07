@@ -182,9 +182,9 @@ export default function PerfumeHoverCard({
       case "left":
         return { ...base, hidden: { ...base.hidden, x: 20 }, exit: { ...base.exit, x: 20 } };
       case "top":
-        return { ...base, hidden: { ...base.hidden, y: 20 }, exit: { ...base.exit, y: 20 } };
+        return { ...base, hidden: { ...base.hidden, y: 20 }, exit: { ...base.exit, y: -20 } };
       case "bottom":
-        return { ...base, hidden: { ...base.hidden, y: -20 }, exit: { ...base.exit, y: -20 } };
+        return { ...base, hidden: { ...base.hidden, y: -20 }, exit: { ...base.exit, y: 20 } };
       default:
         return base;
     }
@@ -241,7 +241,7 @@ export default function PerfumeHoverCard({
 
           {/* Info */}
           <div className="space-y-3 text-center">
-            <p className="font-display text-xl font-semibold text-black leading-tight">
+            <p className="font-display-alt text-xl font-semibold text-black leading-tight tabular-nums">
               {perfume.name}
             </p>
             <p className="text-small text-gray-500">{perfume.brand}</p>

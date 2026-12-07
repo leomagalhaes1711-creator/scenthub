@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { NoteCategory } from "@/types/note";
 import { CATEGORY_COLORS } from "@/lib/liquid";
+import { CATEGORY_ICONS } from "./perfume-notes";
 
 interface NoteImageProps {
   /** Note name (used for alt text) */
@@ -20,7 +21,7 @@ interface NoteImageProps {
 /**
  * Minimalistic note image component
  * - Shows note photo if available
- * - Falls back to category color circle with initial
+ * - Falls back to category SVG icon (olfastory-style minimalist line art)
  * - Consistent sizing for pyramid display
  */
 export default function NoteImage({
@@ -36,14 +37,14 @@ export default function NoteImage({
     lg: "w-12 h-12",
   };
 
-  const fontSizeClasses = {
-    sm: "text-[10px]",
-    md: "text-xs",
-    lg: "text-sm",
+  const iconSizeClasses = {
+    sm: "w-4 h-4",
+    md: "w-5 h-5",
+    lg: "w-6 h-6",
   };
 
   const categoryColor = CATEGORY_COLORS[category] || "#b9bcc2";
-  const initial = name.charAt(0).toUpperCase();
+  const Icon = CATEGORY_ICONS[category];
 
   return (
     <div className="relative flex-shrink-0" aria-label={name}>
@@ -58,15 +59,15 @@ export default function NoteImage({
         />
       ) : (
         <div
-          className={`flex items-center justify-center rounded-full ${sizeClasses[size]} ${fontSizeClasses[size]} font-medium`}
-          style={{
-            backgroundColor: categoryColor,
-            color: "#fff",
-            border: "1px solid var(--color-border)",
-          }}
+          className={`flex items-center justify-center rounded-full ${sizeClasses[size]} bg-white border`}
+          style={{ borderColor: categoryColor }}
           aria-hidden="true"
         >
-          {initial}
+          {Icon && (
+            <span className="flex-shrink-0" style={{ color: categoryColor }}>
+              {Icon}
+            </span>
+          )}
         </div>
       )}
       {showCategoryDot && (

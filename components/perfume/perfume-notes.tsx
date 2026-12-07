@@ -12,137 +12,147 @@ const TIERS: {
 ];
 
 // Ícones SVG estilo editorial/minimalista (inspirado OlfaStory)
-// Stroke 1.5, viewBox 0 0 32 32 para mais detalhe, renderizado em 14x14
+// Stroke 1.25, viewBox 0 0 32 32 para detalhe refinado, renderizado em 14x14
+// Estilo: linha fina, formas geométricas limpas, negativo/positivo equilibrado
 const CATEGORY_ICONS: Record<NoteCategory, React.ReactNode> = {
   Cítrico: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Citrus slice minimal */}
-      <circle cx="16" cy="16" r="13" strokeWidth="1" />
-      <path d="M16 3v10M16 19v10M3 16h10M19 16h10" strokeWidth="1" />
-      <circle cx="16" cy="16" r="5" strokeWidth="1" />
-      <path d="M16 11v5M13.5 13.5h5" strokeWidth="1" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* Citrus cross-section: outer ring, segments, center */}
+      <circle cx="16" cy="16" r="13.5" strokeWidth="0.75" />
+      <path d="M16 3v26M3 16h26" strokeWidth="0.75" />
+      <circle cx="16" cy="16" r="5.5" strokeWidth="0.75" />
+      <path d="M16 9.5v13M9.5 16h13" strokeWidth="0.75" />
     </svg>
   ),
   Frutado: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Pear/apple silhouette */}
-      <path d="M16 4c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10z" />
-      <path d="M16 8c2.2 0 4 1.8 4 4s-1.8 4-4 4-4-1.8-4-4 1.8-4 4-4z" strokeWidth="1" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* Pear silhouette with stem - clean fruit outline */}
+      <path d="M16 5c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10z" />
+      <path d="M16 9c2.75 0 5 2.25 5 5s-2.25 5-5 5-5-2.25-5-5 2.25-5 5-5z" strokeWidth="0.75" />
       {/* Stem + leaf */}
-      <path d="M16 4c0-3 2.5-5 5-5" strokeWidth="1" />
-      <path d="M21 2c-2 2-3 5-2 7" strokeWidth="1" />
+      <path d="M16 5c0-2.5 1.8-4.5 4-4.5" strokeWidth="0.75" />
+      <path d="M20 3.5c-1.5 1.5-2.5 3.5-1.5 5.5" strokeWidth="0.75" />
     </svg>
   ),
   Floral: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Stylized flower (5 petals) */}
-      <circle cx="16" cy="16" r="3" />
-      <g strokeWidth="1.2">
-        <path d="M16 3c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4" />
-        <path d="M29 16c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4" />
-        <path d="M16 29c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4" />
-        <path d="M3 16c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4" />
-        <path d="M7 7c1.6-1.6 4.2-1.6 5.8 0s1.6 4.2 0 5.8" />
-        <path d="M25 7c-1.6-1.6-4.2-1.6-5.8 0s-1.6 4.2 0 5.8" />
-        <path d="M7 25c1.6 1.6 4.2 1.6 5.8 0s1.6-4.2 0-5.8" />
-        <path d="M25 25c-1.6 1.6-4.2 1.6-5.8 0s-1.6-4.2 0-5.8" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* 5-petal flower - editorial style */}
+      <circle cx="16" cy="16" r="2.5" strokeWidth="0.75" />
+      <g strokeWidth="1">
+        {/* 4 cardinal petals */}
+        <ellipse cx="16" cy="5" rx="3" ry="5" />
+        <ellipse cx="27" cy="16" rx="5" ry="3" />
+        <ellipse cx="16" cy="27" rx="3" ry="5" />
+        <ellipse cx="5" cy="16" rx="5" ry="3" />
+        {/* 4 diagonal petals (subtle) */}
+        <ellipse cx="10.5" cy="10.5" rx="2.5" ry="4" transform="rotate(45 10.5 10.5)" strokeWidth="0.6" opacity="0.5" />
+        <ellipse cx="21.5" cy="10.5" rx="2.5" ry="4" transform="rotate(-45 21.5 10.5)" strokeWidth="0.6" opacity="0.5" />
+        <ellipse cx="21.5" cy="21.5" rx="2.5" ry="4" transform="rotate(45 21.5 21.5)" strokeWidth="0.6" opacity="0.5" />
+        <ellipse cx="10.5" cy="21.5" rx="2.5" ry="4" transform="rotate(-45 10.5 21.5)" strokeWidth="0.6" opacity="0.5" />
       </g>
     </svg>
   ),
   Amadeirado: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Tree rings / wood grain */}
-      <path d="M16 3v26" />
-      <path d="M16 26c-5 0-9-3-9-7s4-7 9-7 9 3 9 7-4 7-9 7" strokeWidth="1" />
-      <path d="M16 22c-4 0-7-2.5-7-5s3-5 7-5 7 2.5 7 5-3 5-7 5" strokeWidth="1" />
-      <path d="M16 18c-3 0-5-2-5-4s2-4 5-4 5 2 5 4-2 4-5 4" strokeWidth="1" />
-      <path d="M16 14c-2 0-3.5-1.5-3.5-3s1.5-3 3.5-3 3.5 1.5 3.5 3-1.5 3-3.5 3" strokeWidth="1" />
-      <circle cx="16" cy="10" r="2" strokeWidth="1" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* Tree rings / wood grain - concentric organic curves */}
+      <path d="M16 4v24" strokeWidth="0.75" />
+      <path d="M16 27c-5.5 0-9.5-3.5-9.5-8s4-8 9.5-8 9.5 3.5 9.5 8-4 8-9.5 8" strokeWidth="0.75" />
+      <path d="M16 23c-4.5 0-7.5-2.5-7.5-5.5s3-5.5 7.5-5.5 7.5 2.5 7.5 5.5-3 5.5-7.5 5.5" strokeWidth="0.6" opacity="0.6" />
+      <path d="M16 19c-3.5 0-5.5-2-5.5-4s2-4 5.5-4 5.5 2 5.5 4-2 4-5.5 4" strokeWidth="0.6" opacity="0.5" />
+      <path d="M16 15c-2.5 0-4-1.5-4-3.5s1.5-3.5 4-3.5 4 1.5 4 3.5-1.5 3.5-4 3.5" strokeWidth="0.5" opacity="0.4" />
+      <circle cx="16" cy="11" r="1.5" strokeWidth="0.75" />
     </svg>
   ),
   Doce: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Vanilla pod / gourmand */}
-      <path d="M8 24c0-5 4-9 9-9s9 4 9 9" />
-      <path d="M17 24c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" strokeWidth="1" />
-      <path d="M12 24c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5" strokeWidth="1" />
-      {/* Seeds */}
-      <circle cx="12" cy="22" r="1" fill="currentColor" />
-      <circle cx="20" cy="22" r="1" fill="currentColor" />
-      <circle cx="16" cy="18" r="1" fill="currentColor" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* Vanilla pod - elegant curved form with seed details */}
+      <path d="M8 25c0-6 4.5-10 9.5-10s9.5 4 9.5 10" />
+      <path d="M17.5 25c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5" strokeWidth="0.6" opacity="0.5" />
+      <path d="M12.5 25c0-3 2-4.5 4-4.5s4 1.5 4 4.5" strokeWidth="0.5" opacity="0.4" />
+      {/* Seeds as tiny dots */}
+      <circle cx="12" cy="23" r="0.9" fill="currentColor" />
+      <circle cx="20" cy="23" r="0.9" fill="currentColor" />
+      <circle cx="16" cy="19" r="0.9" fill="currentColor" />
+      <circle cx="14" cy="26" r="0.7" fill="currentColor" opacity="0.6" />
+      <circle cx="18" cy="26" r="0.7" fill="currentColor" opacity="0.6" />
     </svg>
   ),
   Âmbar: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Amber resin drop / crystal */}
-      <path d="M16 4L6 14v10c0 3 2 5 5 5h10c3 0 5-2 5-5V14L16 4z" />
-      <path d="M16 8v12" strokeWidth="1" />
-      <path d="M10 14h12" strokeWidth="1" />
-      <path d="M11 17h10" strokeWidth="0.8" />
-      <circle cx="16" cy="11" r="2" strokeWidth="1" fill="none" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* Amber resin drop / crystal facet */}
+      <path d="M16 4L6.5 14v10c0 3.5 2.5 6 5.5 6h7c3 0 5.5-2.5 5.5-5.5V14L16 4z" />
+      <path d="M16 8.5v11" strokeWidth="0.6" opacity="0.5" />
+      <path d="M10.5 14.5h11" strokeWidth="0.5" opacity="0.4" />
+      <path d="M11.5 18h9" strokeWidth="0.4" opacity="0.3" />
+      <circle cx="16" cy="11.5" r="2" strokeWidth="0.6" fill="none" />
     </svg>
   ),
   Aromático: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Herb sprig (lavender/rosemary) */}
-      <path d="M16 28V10" />
-      <path d="M16 14c-4 0-6-3-6-5s2-5 6-5 6 3 6 5-2 5-6 5" strokeWidth="1" />
-      <path d="M16 18c-3 0-4.5-2-4.5-4s1.5-4 4.5-4 4.5 2 4.5 4-1.5 4-4.5 4" strokeWidth="1" />
-      <path d="M16 22c-2 0-3-1.5-3-3s1-3 3-3 3 1.5 3 3-1 3-3 3" strokeWidth="1" />
-      {/* Buds */}
-      <circle cx="10" cy="14" r="1.5" fill="currentColor" />
-      <circle cx="22" cy="14" r="1.5" fill="currentColor" />
-      <circle cx="13" cy="20" r="1" fill="currentColor" />
-      <circle cx="19" cy="20" r="1" fill="currentColor" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* Herb sprig - lavender/rosemary stem with buds */}
+      <path d="M16 28V8" />
+      <path d="M16 15c-4.5 0-7-3-7-5.5s2.5-5.5 7-5.5 7 3 7 5.5-2.5 5.5-7 5.5" strokeWidth="0.6" opacity="0.5" />
+      <path d="M16 19c-3.5 0-5.5-2-5.5-4s2-4 5.5-4 5.5 2 5.5 4-2 4-5.5 4" strokeWidth="0.5" opacity="0.4" />
+      <path d="M16 23c-2.5 0-3.5-1.5-3.5-3.5s1-3.5 3.5-3.5 3.5 1.5 3.5 3.5-1 3.5-3.5 3.5" strokeWidth="0.4" opacity="0.3" />
+      {/* Buds - small filled circles */}
+      <circle cx="10" cy="14.5" r="1.3" fill="currentColor" />
+      <circle cx="22" cy="14.5" r="1.3" fill="currentColor" />
+      <circle cx="13" cy="20" r="0.9" fill="currentColor" />
+      <circle cx="19" cy="20" r="0.9" fill="currentColor" />
     </svg>
   ),
   Especiado: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Peppercorn / spice cluster */}
-      <circle cx="16" cy="16" r="10" strokeWidth="1" />
-      <circle cx="16" cy="16" r="5" strokeWidth="1" />
-      {/* Peppercorns */}
-      <circle cx="16" cy="10" r="2" fill="currentColor" />
-      <circle cx="10" cy="16" r="2" fill="currentColor" />
-      <circle cx="22" cy="16" r="2" fill="currentColor" />
-      <circle cx="16" cy="22" r="2" fill="currentColor" />
-      <circle cx="12" cy="11" r="1.5" fill="currentColor" />
-      <circle cx="20" cy="11" r="1.5" fill="currentColor" />
-      <circle cx="12" cy="21" r="1.5" fill="currentColor" />
-      <circle cx="20" cy="21" r="1.5" fill="currentColor" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* Peppercorn cluster - scattered spheres */}
+      <circle cx="16" cy="16" r="10.5" strokeWidth="0.6" opacity="0.4" />
+      <circle cx="16" cy="16" r="5.5" strokeWidth="0.6" opacity="0.5" />
+      {/* Main peppercorns */}
+      <circle cx="16" cy="9" r="2.2" fill="currentColor" />
+      <circle cx="9.5" cy="16" r="2.2" fill="currentColor" />
+      <circle cx="22.5" cy="16" r="2.2" fill="currentColor" />
+      <circle cx="16" cy="23" r="2.2" fill="currentColor" />
+      {/* Secondary smaller peppercorns */}
+      <circle cx="11.5" cy="11" r="1.3" fill="currentColor" opacity="0.7" />
+      <circle cx="20.5" cy="11" r="1.3" fill="currentColor" opacity="0.7" />
+      <circle cx="11.5" cy="21" r="1.3" fill="currentColor" opacity="0.7" />
+      <circle cx="20.5" cy="21" r="1.3" fill="currentColor" opacity="0.7" />
     </svg>
   ),
   Aquático: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Wave / water drop */}
-      <path d="M16 4c-6 0-10 4-10 9s4 9 10 9 10-4 10-9-4-9-10-9z" />
-      <path d="M16 8c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5" strokeWidth="1" />
-      <path d="M16 12c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5" strokeWidth="1" />
-      {/* Splash */}
-      <path d="M16 4c-2 3-3 6-2 9" strokeWidth="1" strokeLinecap="round" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* Water drop with internal wave */}
+      <path d="M16 4c-6.5 0-11 4.5-11 10s4.5 10 11 10 11-4.5 11-10-4.5-10-11-10z" />
+      <path d="M16 8.5c-3.5 0-6 2.5-6 5.5s2.5 5.5 6 5.5 6-2.5 6-5.5-2.5-5.5-6-5.5" strokeWidth="0.6" opacity="0.5" />
+      <path d="M16 13c-2 0-3 1.5-3 3.5s1 3.5 3 3.5 3-1.5 3-3.5-1-3.5-3-3.5" strokeWidth="0.5" opacity="0.4" />
+      {/* Rising bubble/splash */}
+      <path d="M16 4.5c-1.5 2.5-2.5 5-1.5 7.5" strokeWidth="0.75" strokeLinecap="round" />
+      <circle cx="17" cy="10" r="0.8" fill="currentColor" opacity="0.6" />
     </svg>
   ),
   Verde: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Leaf / galbanum */}
-      <path d="M16 4c-5 5-5 15 0 20s15-5 20-20-5-15-20-20z" />
-      <path d="M16 4l10 10" strokeWidth="1" />
-      <path d="M6 24l10-10" strokeWidth="1" />
-      <path d="M11 19l5-5" strokeWidth="1" />
-      <path d="M16 14l5-5" strokeWidth="1" />
-      <path d="M21 9l5-5" strokeWidth="1" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* Leaf with central vein - galbanum/viola leaf */}
+      <path d="M16 4c-5.5 5.5-5.5 16 0 21.5s16-5.5 21.5-21.5-5.5-16-21.5-21.5z" />
+      {/* Central vein */}
+      <path d="M16 4.5l10.5 10.5" strokeWidth="0.6" opacity="0.5" />
+      <path d="M5.5 27l10.5-10.5" strokeWidth="0.6" opacity="0.5" />
+      {/* Secondary veins */}
+      <path d="M10.5 21l5-5" strokeWidth="0.4" opacity="0.3" />
+      <path d="M15.5 16l5-5" strokeWidth="0.4" opacity="0.3" />
+      <path d="M20.5 11l5-5" strokeWidth="0.4" opacity="0.3" />
     </svg>
   ),
   Fumado: (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
-      {/* Incense smoke swirls */}
-      <path d="M16 28c0-3 2-5 5-5s5 2 5 5" strokeWidth="1" />
-      <path d="M16 24c0-2.5 3-4.5 6-4.5s6 2 6 4.5" strokeWidth="1" />
-      <path d="M16 20c0-2 4-3.5 7-3.5s7 1.5 7 3.5" strokeWidth="1" />
-      <path d="M16 16c0-1.5 5-2.5 8-2.5s8 1 8 2.5" strokeWidth="1" />
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+      {/* Incense smoke - elegant ascending swirls */}
+      <path d="M16 28c0-3.5 2.5-6 6-6s6 2.5 6 6" strokeWidth="0.75" opacity="0.7" />
+      <path d="M16 24c0-3 3.5-5.5 7-5.5s7 2.5 7 5.5" strokeWidth="0.6" opacity="0.5" />
+      <path d="M16 20c0-2.5 4.5-4 8-4s8 1.5 8 4" strokeWidth="0.5" opacity="0.4" />
+      <path d="M16 16c0-2 5.5-3 9-3s9 1 9 3" strokeWidth="0.4" opacity="0.3" />
       {/* Incense stick */}
-      <path d="M16 28v-22" strokeWidth="2" />
-      <circle cx="16" cy="6" r="2" fill="currentColor" />
+      <path d="M16 28V6" strokeWidth="1.5" />
+      <circle cx="16" cy="5" r="2" fill="currentColor" />
+      <circle cx="16" cy="5" r="1" strokeWidth="0.5" fill="none" />
     </svg>
   ),
 };
