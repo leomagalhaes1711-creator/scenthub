@@ -10,8 +10,6 @@ import { createClient } from "@/lib/supabase/client";
 import { Logo } from "@/components/brand";
 
 const links = [
-  { href: "/perfumes", label: "Perfumes" },
-  { href: "/perfumes?view=shelf-interactive", label: "Estante" },
   { href: "/favorites", label: "Favoritos" },
 ];
 

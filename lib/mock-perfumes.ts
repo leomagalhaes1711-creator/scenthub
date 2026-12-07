@@ -5,13 +5,14 @@
 
 import type { Perfume } from "@/types/perfume";
 import type { NoteCategory, Note } from "@/types/note";
+import { getNoteImage } from "./note-images";
 
 /**
  * Helper to create a Note object with category mapping
  * In production, this comes from the database
  */
 function note(name: string, category: NoteCategory, imageUrl?: string | null): Note {
-  return { id: name.toLowerCase().replace(/\s+/g, "-"), name, category, imageUrl: imageUrl ?? null };
+  return { id: name.toLowerCase().replace(/\s+/g, "-"), name, category, imageUrl: imageUrl ?? getNoteImage(name) };
 }
 
 // Category mapping for common notes
@@ -343,4 +344,52 @@ export function getMockTopRatedPerfumes(limit = 4): Perfume[] {
     .filter((p) => p.ratingCount > 0)
     .sort((a, b) => b.ratingAverage - a.ratingAverage || b.ratingCount - a.ratingCount)
     .slice(0, limit);
+}
+
+/**
+ * Mock olfactory notes for each perfume (categories only)
+ * Structure: perfumeId -> { top: NoteCategory[], heart: NoteCategory[], base: NoteCategory[] }
+ */
+export const mockPerfumeNotes: Record<string, Record<"top" | "heart" | "base", NoteCategory[]>> = {
+  "1": { top: ["Cítrico", "Aromático"], heart: ["Floral", "Especiado"], base: ["Âmbar", "Amadeirado", "Fumado"] },
+  "2": { top: ["Cítrico"], heart: ["Especiado", "Aromático", "Floral"], base: ["Amadeirado", "Âmbar"] },
+  "3": { top: ["Cítrico", "Aromático", "Especiado"], heart: ["Especiado", "Floral", "Frutado"], base: ["Amadeirado", "Âmbar", "Fumado"] },
+  "4": { top: ["Frutado"], heart: ["Floral"], base: ["Doce", "Amadeirado", "Âmbar"] },
+  "5": { top: ["Frutado", "Cítrico"], heart: ["Amadeirado", "Floral"], base: ["Amadeirado", "Âmbar", "Doce"] },
+  "6": { top: ["Frutado", "Cítrico"], heart: ["Floral", "Verde"], base: ["Amadeirado", "Âmbar"] },
+  "7": { top: ["Cítrico"], heart: ["Especiado", "Fumado"], base: ["Amadeirado", "Âmbar"] },
+  "8": { top: ["Doce", "Floral", "Frutado"], heart: ["Floral", "Doce"], base: ["Doce", "Amadeirado", "Âmbar"] },
+  "9": { top: ["Cítrico", "Floral", "Aromático"], heart: ["Floral", "Verde", "Aquático"], base: ["Amadeirado", "Âmbar", "Fumado"] },
+  "10": { top: ["Aromático", "Floral", "Cítrico"], heart: ["Especiado", "Floral"], base: ["Doce", "Âmbar", "Amadeirado"] },
+  "11": { top: ["Especiado", "Floral"], heart: ["Âmbar", "Amadeirado"], base: ["Amadeirado", "Verde"] },
+  "12": { top: ["Frutado", "Floral", "Cítrico"], heart: ["Floral"], base: ["Âmbar", "Doce", "Amadeirado", "Frutado"] },
+};
+
+/**
+ * Get mock notes for a perfume (categories only)
+ */
+export function getMockPerfumeNotes(perfumeId: string) {
+  return mockPerfumeNotes[perfumeId] ?? { top: [], heart: [], base: [] };
+}
+
+/**
+ * Convert mock perfume notes (categories) to full Note objects for PerfumeNotes component
+ */
+export function getMockPerfumeNotesFull(perfumeId: string): { top: Note[]; heart: Note[]; base: Note[] } {
+  const mockNotes = getMockPerfumeNotes(perfumeId);
+
+  const convertToNotes = (categories: NoteCategory[], tier: "top" | "heart" | "base"): Note[] => {
+    return categories.map((category, index) => ({
+      id: `${perfumeId}-${tier}-${index}`,
+      name: category,
+      category,
+      imageUrl: null,
+    }));
+  };
+
+  return {
+    top: convertToNotes(mockNotes.top, "top"),
+    heart: convertToNotes(mockNotes.heart, "heart"),
+    base: convertToNotes(mockNotes.base, "base"),
+  };
 }

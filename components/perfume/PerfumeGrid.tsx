@@ -1,58 +1,57 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Link from "next/link";
 import PerfumeBottle from "@/components/perfume/PerfumeBottle";
-import { useState, type RefObject } from "react";
 import type { Perfume } from "@/types/perfume";
 
-interface PerfumeShelfProps {
+interface PerfumeGridProps {
   perfumes: Perfume[];
-  shelfIndex: number;
   isLoggedIn?: boolean;
 }
 
 /**
- * Shelf row container for perfume bottles
- * - Responsive grid: 1 col (mobile) → 2 col (sm) → 3 col (md) → 4 col (lg) → 5 col (xl)
- * - Staggered animation per bottle
- * - Each item links to the perfume detail page
+ * Simple responsive grid of perfumes
+ * - 1 col (mobile) → 2 col (sm) → 3 col (md) → 4 col (lg) → 5 col (xl)
+ * - Staggered entrance animation
+ * - Each item links to perfume detail page
  */
-export default function PerfumeShelf({
+export default function PerfumeGrid({
   perfumes,
-  shelfIndex,
   isLoggedIn = false,
-}: PerfumeShelfProps) {
-  // Create refs for each bottle
-  const refs = perfumes.map(() => ({ current: null as HTMLElement | null }));
+}: PerfumeGridProps) {
+  if (perfumes.length === 0) {
+    return (
+      <div className="py-16 text-center" role="status">
+        <p className="font-display text-2xl text-black mb-2">Nenhum perfume encontrado</p>
+        <p className="text-gray-500">Tente ajustar os filtros ou limpar a pesquisa.</p>
+      </div>
+    );
+  }
 
   return (
     <div
-      className="perfume-shelf"
+      className="perfume-grid"
       role="list"
-      aria-label={`Prateleira ${shelfIndex + 1}`}
+      aria-label="Lista de perfumes"
     >
-      {perfumes.map((perfume, index) => {
-        const globalIndex = shelfIndex * 5 + index;
-        const ref = refs[index];
-
-        return (
-          <Link
-            key={perfume.id}
+      {perfumes.map((perfume, index) => (
+        <article
+          key={perfume.id}
+          className="group"
+          role="listitem"
+        >
+          <a
             href={`/perfumes/${perfume.id}`}
-            className="shelf-item group block"
-            role="listitem"
+            className="block"
             aria-label={`Ver detalhes de ${perfume.name} por ${perfume.brand}`}
           >
             <PerfumeBottle
-              ref={ref as React.RefObject<HTMLDivElement>}
               perfume={perfume}
-              priority={globalIndex < 4}
-              index={globalIndex}
+              priority={index < 4}
+              index={index}
             />
 
-            {/* Bottle info below */}
-            <div className="shelf-item-info mt-3 text-center">
+            {/* Info below bottle */}
+            <div className="mt-3 text-center">
               <h3 className="font-display-alt text-base font-medium text-black leading-snug group-hover:underline group-hover:underline-offset-2 transition-all duration-200 tabular-nums">
                 {perfume.name}
               </h3>
@@ -64,9 +63,9 @@ export default function PerfumeShelf({
                 </div>
               )}
             </div>
-          </Link>
-        );
-      })}
+          </a>
+        </article>
+      ))}
     </div>
   );
 }

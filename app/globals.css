@@ -835,41 +835,34 @@ a:focus-visible,
   border-radius: var(--radius-xl);
 }
 
-/* Perfume Wall / Shelf Grid */
-@utility perfume-shelf {
+/* Perfume Grid - Responsive grid for perfume cards */
+@utility perfume-grid {
   @apply grid gap-6;
   grid-template-columns: repeat(1, 1fr);
 }
 
 @media (min-width: 480px) {
-  .perfume-shelf {
+  .perfume-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 768px) {
-  .perfume-shelf {
+  .perfume-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .perfume-shelf {
+  .perfume-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
 @media (min-width: 1280px) {
-  .perfume-shelf {
+  .perfume-grid {
     grid-template-columns: repeat(5, 1fr);
   }
-}
-
-/* Perfume Wall Container */
-@utility perfume-wall {
-  @apply flex flex-col gap-12;
-  padding-top: var(--space-8);
-  padding-bottom: var(--space-8);
 }
 
 /* Filter Sidebar (Desktop) */
@@ -1025,244 +1018,3 @@ a:focus-visible,
   }
 }
 
-/* ===== PERFUME RECORD WALL (Vinyl Records) ===== */
-@utility record-wall {
-  @apply flex flex-col gap-8;
-  padding-top: var(--space-8);
-  padding-bottom: var(--space-8);
-}
-
-@utility record-grid {
-  @apply grid gap-6 list-none p-0 m-0;
-  grid-template-columns: repeat(2, 1fr);
-}
-
-@media (min-width: 480px) {
-  .record-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 768px) {
-  .record-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .record-grid {
-    grid-template-columns: repeat(5, 1fr);
-  }
-}
-
-@media (min-width: 1280px) {
-  .record-grid {
-    grid-template-columns: repeat(6, 1fr);
-  }
-}
-
-@utility record-item {
-  @apply relative flex flex-col items-center;
-  perspective: 1000px;
-}
-
-@utility record-article {
-  @apply relative w-full flex flex-col items-center;
-}
-
-/* Vinyl Record Base */
-@utility vinyl-record {
-  @apply relative rounded-full;
-  position: relative;
-  border-radius: 50%;
-  box-shadow:
-    0 4px 24px rgba(36, 35, 33, 0.12),
-    0 0 0 1px rgba(36, 35, 33, 0.04) inset,
-    0 0 0 2px rgba(255, 255, 255, 0.1) inset;
-  transition: transform var(--duration-base) var(--ease-smooth), box-shadow var(--duration-base) var(--ease-smooth);
-  transform-style: preserve-3d;
-}
-
-/* Vinyl record hover state */
-.record-item:hover .vinyl-record,
-.record-item:focus-within .vinyl-record {
-  box-shadow:
-    0 16px 48px rgba(36, 35, 33, 0.18),
-    0 0 0 1px rgba(36, 35, 33, 0.06) inset,
-    0 0 0 2px rgba(255, 255, 255, 0.15) inset,
-    0 0 40px -8px var(--record-color);
-}
-
-/* Groove texture - concentric circles */
-@utility vinyl-grooves {
-  @apply absolute inset-0 rounded-full;
-  border: 1px solid var(--groove-color);
-  opacity: 0.15;
-  background-image:
-    radial-gradient(circle at center, transparent 0%, transparent 92%, var(--groove-color) 92.5%, transparent 93%),
-    radial-gradient(circle at center, transparent 0%, transparent 88%, var(--groove-color) 88.5%, transparent 89%),
-    radial-gradient(circle at center, transparent 0%, transparent 84%, var(--groove-color) 84.5%, transparent 85%),
-    radial-gradient(circle at center, transparent 0%, transparent 80%, var(--groove-color) 80.5%, transparent 81%),
-    radial-gradient(circle at center, transparent 0%, transparent 76%, var(--groove-color) 76.5%, transparent 77%),
-    radial-gradient(circle at center, transparent 0%, transparent 72%, var(--groove-color) 72.5%, transparent 73%),
-    radial-gradient(circle at center, transparent 0%, transparent 68%, var(--groove-color) 68.5%, transparent 69%),
-    radial-gradient(circle at center, transparent 0%, transparent 64%, var(--groove-color) 64.5%, transparent 65%),
-    radial-gradient(circle at center, transparent 0%, transparent 60%, var(--groove-color) 60.5%, transparent 61%),
-    radial-gradient(circle at center, transparent 0%, transparent 56%, var(--groove-color) 56.5%, transparent 57%),
-    radial-gradient(circle at center, transparent 0%, transparent 52%, var(--groove-color) 52.5%, transparent 53%),
-    radial-gradient(circle at center, transparent 0%, transparent 48%, var(--groove-color) 48.5%, transparent 49%),
-    radial-gradient(circle at center, transparent 0%, transparent 44%, var(--groove-color) 44.5%, transparent 45%),
-    radial-gradient(circle at center, transparent 0%, transparent 40%, var(--groove-color) 40.5%, transparent 41%),
-    radial-gradient(circle at center, transparent 0%, transparent 36%, var(--groove-color) 36.5%, transparent 37%),
-    radial-gradient(circle at center, transparent 0%, transparent 32%, var(--groove-color) 32.5%, transparent 33%),
-    radial-gradient(circle at center, transparent 0%, transparent 28%, var(--groove-color) 28.5%, transparent 29%),
-    radial-gradient(circle at center, transparent 0%, transparent 24%, var(--groove-color) 24.5%, transparent 25%),
-    radial-gradient(circle at center, transparent 0%, transparent 20%, var(--groove-color) 20.5%, transparent 21%),
-    radial-gradient(circle at center, transparent 0%, transparent 16%, var(--groove-color) 16.5%, transparent 17%),
-    radial-gradient(circle at center, transparent 0%, transparent 12%, var(--groove-color) 12.5%, transparent 13%),
-    radial-gradient(circle at center, transparent 0%, transparent 8%, var(--groove-color) 8.5%, transparent 9%),
-    radial-gradient(circle at center, transparent 0%, transparent 4%, var(--groove-color) 4.5%, transparent 5%);
-}
-
-/* Record surface shine/reflection */
-@utility vinyl-shine {
-  @apply absolute inset-0 rounded-full pointer-events-none;
-  background: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.25) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity var(--duration-base) var(--ease-smooth);
-}
-
-.record-item:hover .vinyl-shine,
-.record-item:focus-within .vinyl-shine {
-  opacity: 1;
-}
-
-/* Center hole */
-@utility vinyl-hole {
-  @apply absolute top-1/2 left-1/2 rounded-full bg-black-soft pointer-events-none;
-  transform: translate(-50%, -50%);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3), 0 -1px 2px rgba(255,255,255,0.1);
-}
-
-/* Center label */
-@utility vinyl-label {
-  @apply absolute top-1/2 left-1/2 rounded-full flex flex-col items-center justify-center pointer-events-none;
-  transform: translate(-50%, -50%);
-  border: 1px solid rgba(0,0,0,0.06);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05), 0 -1px 2px rgba(255,255,255,0.1);
-}
-
-/* Label content */
-.label-content {
-  @apply flex flex-col items-center text-center;
-  pointer-events: none;
-}
-
-.label-name {
-  @apply font-display font-medium text-black-soft leading-tight;
-  max-width: 85%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.label-brand {
-  @apply text-micro text-text-muted uppercase tracking-wide;
-  max-width: 80%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Small hole in center of label */
-@utility label-hole {
-  @apply absolute top-1/2 left-1/2 rounded-full bg-black-soft pointer-events-none;
-  transform: translate(-50%, -50%);
-  width: 8px;
-  height: 8px;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
-}
-
-/* Perfume image as "album art" on the record */
-@utility record-art {
-  @apply absolute inset-0 rounded-full overflow-hidden pointer-events-none opacity-0;
-  transition: opacity var(--duration-base) var(--ease-smooth);
-  z-index: 1;
-}
-
-.record-item:hover .record-art,
-.record-item:focus-within .record-art {
-  opacity: 0.15;
-}
-
-/* Hover/focus detail overlay */
-@utility record-details {
-  @apply absolute inset-0 rounded-full flex items-center justify-center pointer-events-none;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(4px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--duration-base) var(--ease-smooth), visibility var(--duration-base) var(--ease-smooth);
-  z-index: 10;
-}
-
-.record-item:hover .record-details,
-.record-item:focus-within .record-details,
-.record-item[data-selected="true"] .record-details {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.details-content {
-  @apply p-4 text-center max-w-[90%] w-full;
-  transform: scale(0.95);
-  transition: transform var(--duration-base) var(--ease-smooth);
-}
-
-.record-item:hover .details-content,
-.record-item:focus-within .details-content,
-.record-item[data-selected="true"] .details-content {
-  transform: scale(1);
-}
-
-/* Focus ring for keyboard navigation */
-@utility focus-ring {
-  @apply absolute inset-0 rounded-full pointer-events-none;
-  box-shadow: 0 0 0 3px var(--color-focus), 0 0 0 6px rgba(36, 35, 33, 0.15);
-  opacity: 0;
-  transition: opacity 150ms ease-out;
-}
-
-.focus-ring.visible {
-  opacity: 1;
-}
-
-/* Selected state */
-.record-item[data-selected="true"] .vinyl-record {
-  box-shadow:
-    0 16px 48px rgba(36, 35, 33, 0.18),
-    0 0 0 1px rgba(36, 35, 33, 0.06) inset,
-    0 0 0 2px rgba(255, 255, 255, 0.15) inset,
-    0 0 0 3px var(--color-focus),
-    0 0 40px -8px var(--record-color);
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .vinyl-record,
-  .vinyl-grooves,
-  .vinyl-shine,
-  .vinyl-label,
-  .record-art,
-  .record-details,
-  .focus-ring {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  .record-item:hover .vinyl-record,
-  .record-item:focus-within .vinyl-record {
-    transform: none !important;
-  }
-}
