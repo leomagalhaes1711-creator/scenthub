@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import PerfumeBottle from "@/components/perfume/PerfumeBottle";
 import { useState, type RefObject } from "react";
 import type { Perfume } from "@/types/perfume";
@@ -15,6 +16,7 @@ interface PerfumeShelfProps {
  * Shelf row container for perfume bottles
  * - Responsive grid: 1 col (mobile) → 2 col (sm) → 3 col (md) → 4 col (lg) → 5 col (xl)
  * - Staggered animation per bottle
+ * - Each item links to the perfume detail page
  */
 export default function PerfumeShelf({
   perfumes,
@@ -35,10 +37,12 @@ export default function PerfumeShelf({
         const ref = refs[index];
 
         return (
-          <div
+          <Link
             key={perfume.id}
-            className="shelf-item group"
+            href={`/perfumes/${perfume.id}`}
+            className="shelf-item group block"
             role="listitem"
+            aria-label={`Ver detalhes de ${perfume.name} por ${perfume.brand}`}
           >
             <PerfumeBottle
               ref={ref as React.RefObject<HTMLDivElement>}
@@ -60,7 +64,7 @@ export default function PerfumeShelf({
                 </div>
               )}
             </div>
-          </div>
+          </Link>
         );
       })}
     </div>
