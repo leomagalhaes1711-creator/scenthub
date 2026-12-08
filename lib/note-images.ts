@@ -4,6 +4,7 @@
  * Maps individual perfume note names to realistic photo URLs.
  * Uses Wikimedia Commons / Wikipedia high-quality images.
  * All images are public domain or CC-licensed.
+ * Now supports local images in /images/notes/ with fallback to Wikimedia.
  */
 
 export const NOTE_IMAGES: Record<string, string> = {
@@ -99,9 +100,35 @@ export const NOTE_IMAGES: Record<string, string> = {
 };
 
 /**
+ * Get local image path for a note if it exists
+ * Checks for .webp, .png, .jpg, .jpeg in /images/notes/
+ */
+export function getLocalNoteImage(noteName: string): string | null {
+  const slug = noteName.toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '') // remove accents
+    .replace(/[^a-z0-9]+/g, '-') // replace non-alphanumeric with dash
+    .replace(/^-+|-+$/g, ''); // trim dashes
+
+  const extensions = ['.webp', '.png', '.jpg', '.jpeg'];
+
+  for (const ext of extensions) {
+    const path = `/images/notes/${slug}${ext}`;
+    return path;
+  }
+  return null;
+}
+
+/**
  * Get image URL for a note name, with fallback to category placeholder
  */
 export function getNoteImage(noteName: string): string | null {
+  // First try to use local image
+  const localPath = getLocalNoteImage(noteName);
+  if (localPath) {
+    return localPath;
+  }
+  // Fallback to Wikimedia
   return NOTE_IMAGES[noteName] ?? null;
 }
 
@@ -109,5 +136,47 @@ export function getNoteImage(noteName: string): string | null {
  * Get image URL with category fallback for notes not in the map
  */
 export function getNoteImageWithFallback(noteName: string, category: string): string | null {
-  return NOTE_IMAGES[noteName] ?? null;
+  return getNoteImage(noteName) ?? NOTE_IMAGES[noteName] ?? null;
+}
+
+/**
+ * Component helper to get note image with error fallback
+ */
+export function getNoteImageWithFallback(noteName: string, category: string): {
+  src: string;
+  onError: (e: React.SyntheticEvent<HTMLImageElement>) => void;
+} {
+  const primarySrc = getNoteImage(noteName);
+  const fallbackSrc = getNoteImageWithFallback(noteName, '') || 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Spice_market.jpg/320px-Spice_market.jpg';
+
+  return {
+    src: primarySrc || fallbackSrc,
+    onError: (e: React.SyntheticEvent<HTMLImageElement>) => {
+      const target = e.target as HTMLImageElement;
+      if (target.src !== fallbackSrc) {
+        target.src = fallbackSrc;
+      }
+    }
+  };
+}
+
+/**
+ * Get category-based placeholder gradient
+ */
+export function getCategoryGradient(category: string): string {
+  const gradients: Record<string, string> = {
+    'Cítrico': 'linear-gradient(135deg, #f5e6e8 0%, #e8d5da 100%)',
+    'Floral': 'linear-gradient(135deg, #f5e6e8 0%, #e8d5da 100%)',
+    'Amadeirado': 'linear-gradient(135deg, #d8e8f0 0%, #c5d8e8 100%)',
+    'Âmbar': 'linear-gradient(135deg, #f5e6e8 0%, #e8d5da 100%)',
+    'Aromático': 'linear-gradient(135deg, #e8f0e8 0%, #d8e8d8 100%)',
+    'Especiado': 'linear-gradient(135deg, #f5e6e8 0%, #e8d5da 100%)',
+    'Aquático': 'linear-gradient(135deg, #e8f0e8 0%, #d8e8d8 100%)',
+    'Verde': 'linear-gradient(135deg, #e8f0e8 0%, #d8e8d8 100%)',
+    'Fumado': 'linear-gradient(135deg, #d8d8d8 0%, #c8c8c8 100%)',
+    'Doce': 'linear-gradient(135deg, #f5e6e8 0%, #e8d5da 100%)',
+    'Frutado': 'linear-gradient(135deg, #f5e6e8 0%, #e8d5da 100%)',
+    'Fumado': 'linear-gradient(135deg, #d8d8d8 0%, #c8c8c8 100%)',
+  };
+  return gradients[category] || 'linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%)';
 }
