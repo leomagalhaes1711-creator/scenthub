@@ -5,38 +5,56 @@
 
 @theme inline {
   /* ===== 3. COLOR SYSTEM ===== */
-  /* 3.1 Core Palette */
-  --color-ivory: #F2EFE9;
+  /* 3.1 Core Palette - Light Brown Marble Luxury Palette */
+  --color-marble-light: #F5F0E8;
+  --color-marble-warm: #E8E0D8;
+  --color-marble-medium: #D4D0C8;
+  --color-marble-dark: #C4C0B8;
   --color-white: #FFFFFF;
-  --color-black-soft: #242321;
+  --color-black-soft: #1A1A1A;
   --color-stone-beige: #B8AA98;
-  --color-warm-gray: #D8D3CB;
+  --color-warm-gray: #C8C0B8;
+  --color-bronze: #C9A962;
+  --color-bronze-dark: #A8904A;
 
-  /* 3.2 Semantic Color Aliases */
+  /* 3.2 Semantic Color Aliases - Luxury Marble Palette */
   /* Backgrounds */
-  --color-bg-primary: var(--color-ivory);
-  --color-bg-secondary: var(--color-white);
-  --color-bg-muted: #FAFAF8;
+  --color-bg-primary: var(--color-marble-light);
+  --color-bg-secondary: var(--color-marble-warm);
+  --color-bg-muted: var(--color-marble-medium);
+  --color-bg-dark: var(--color-marble-dark);
+  --color-bg-card: var(--color-white);
+  --color-bg-elevated: var(--color-white);
 
   /* Text */
   --color-text-primary: var(--color-black-soft);
   --color-text-secondary: #5A5650;
-  --color-text-muted: #9E9890;
+  --color-text-muted: #8E8880;
+  --color-text-muted-light: #B8B0A8;
   --color-text-inverse: var(--color-white);
+  --color-text-gold: var(--color-bronze);
 
   /* Borders & Dividers */
-  --color-border: var(--color-warm-gray);
-  --color-border-strong: var(--color-stone-beige);
-  --color-divider: var(--color-warm-gray);
+  --color-border: #E8E0D8;
+  --color-border-strong: #C8C0B8;
+  --color-border-subtle: #F0ECE4;
+  --color-divider: #E0DCD8;
 
   /* Interactive */
-  --color-focus: var(--color-black-soft);
-  --color-focus-ring: rgba(36, 35, 33, 0.3);
+  --color-focus: var(--color-bronze);
+  --color-focus-ring: rgba(201, 169, 98, 0.4);
+  --color-hover: var(--color-marble-medium);
+  --color-active: var(--color-marble-dark);
 
   /* Semantic */
   --color-error: #B91C1C;
   --color-success: #2E7D32;
   --color-warning: #B45309;
+  --color-info: var(--color-bronze);
+
+  /* Marble Surface Effects */
+  --marble-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  --marble-texture-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
 
   /* ===== 4. TYPOGRAPHY SYSTEM ===== */
   /* 4.1 Font Families - PARFYMER Design System */
@@ -174,13 +192,26 @@
 
 /* ===== BASE STYLES ===== */
 :root {
-  /* Override body defaults */
-  background-color: var(--color-bg-primary);
+  /* Override body defaults - Light Brown Marble Background */
+  background-color: var(--color-marble-light);
+  background-image: var(--marble-texture);
+  background-size: 200px 200px;
+  background-repeat: repeat;
   color: var(--color-text-primary);
   font-family: var(--font-body);
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode marble variant */
+@media (prefers-color-scheme: dark) {
+  :root {
+    background-color: var(--color-marble-dark);
+    background-image: var(--marble-texture-dark);
+    background-size: 200px 200px;
+    background-repeat: repeat;
+  }
 }
 
 /* ===== FOCUS VISIBLE ===== */
@@ -503,8 +534,8 @@ a:focus-visible,
 
 @utility btn-primary-hover {
   &:hover {
-    background-color: var(--color-black-soft);
-    opacity: 0.9;
+    background-color: var(--color-bronze-dark);
+    border-color: var(--color-bronze-dark);
   }
 }
 
@@ -517,8 +548,8 @@ a:focus-visible,
 
 @utility btn-secondary-hover {
   &:hover {
-    background-color: var(--color-bg-muted);
-    border-color: var(--color-border-strong);
+    background-color: var(--color-marble-warm);
+    border-color: var(--color-bronze);
   }
 }
 
@@ -533,7 +564,21 @@ a:focus-visible,
 @utility btn-ghost-hover {
   &:hover {
     color: var(--color-black-soft);
-    background-color: var(--color-bg-muted);
+    background-color: var(--color-marble-warm);
+  }
+}
+
+@utility btn-gold {
+  @apply btn;
+  background-color: var(--color-bronze);
+  color: var(--color-white);
+  border: 1px solid var(--color-bronze);
+}
+
+@utility btn-gold-hover {
+  &:hover {
+    background-color: var(--color-bronze-dark);
+    border-color: var(--color-bronze-dark);
   }
 }
 
@@ -594,12 +639,21 @@ a:focus-visible,
 /* Cards */
 @utility card-perfume {
   @apply block no-underline text-inherit;
-  transition: transform var(--duration-base) var(--ease-smooth);
+  transition: transform var(--duration-base) var(--ease-smooth), box-shadow var(--duration-base) var(--ease-smooth), border-color var(--duration-base) var(--ease-smooth);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-image: var(--marble-texture);
+  background-size: 200px 200px;
+  background-repeat: repeat;
 }
 
 @utility card-perfume-hover {
   &:hover {
     transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-border-strong);
   }
 }
 
@@ -607,7 +661,10 @@ a:focus-visible,
   @apply relative overflow-hidden;
   aspect-ratio: 4/5;
   border-radius: var(--radius-xl);
-  background-color: var(--color-bg-muted);
+  background-color: var(--color-marble-medium);
+  background-image: var(--marble-texture);
+  background-size: 200px 200px;
+  background-repeat: repeat;
 }
 
 @utility card-perfume-image-img {
@@ -615,15 +672,15 @@ a:focus-visible,
   transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@utility card-perfume-hover-img {
-  &:hover {
-    transform: scale(1.03);
-  }
+/* Card hover effects */
+.card-perfume:hover .card-perfume-image-img {
+  transform: scale(1.03);
 }
 
 @utility card-perfume-info {
   margin-top: var(--space-4);
   text-align: center;
+  padding: var(--space-4);
 }
 
 @utility card-perfume-name {
@@ -635,7 +692,7 @@ a:focus-visible,
 
 @utility card-perfume-name-hover {
   &:hover {
-    color: var(--color-stone-beige);
+    color: var(--color-bronze);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
@@ -762,7 +819,7 @@ a:focus-visible,
 
 @utility nav-link-hover {
   &:hover {
-    color: var(--color-text-secondary);
+    color: var(--color-bronze);
   }
 }
 
@@ -784,7 +841,7 @@ a:focus-visible,
 
 @utility section-link-hover {
   &:hover {
-    color: var(--color-text-secondary);
+    color: var(--color-bronze);
   }
 }
 
@@ -807,7 +864,7 @@ a:focus-visible,
 /* Skeleton Loaders */
 @utility skeleton {
   @apply rounded-lg;
-  background-color: var(--color-border);
+  background-color: var(--color-marble-medium);
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
@@ -815,12 +872,6 @@ a:focus-visible,
   @apply skeleton;
   height: 1rem;
   width: 75%;
-}
-
-@utility skeleton-text-short {
-  @apply skeleton;
-  height: 1rem;
-  width: 50%;
 }
 
 @utility skeleton-title {
@@ -892,7 +943,10 @@ a:focus-visible,
 @utility navbar {
   @apply sticky top-0 z-[1000];
   height: 72px;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: var(--color-white);
+  background-image: var(--marble-texture);
+  background-size: 200px 200px;
+  background-repeat: repeat;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -906,7 +960,7 @@ a:focus-visible,
   @apply font-display font-light;
   font-size: 1.5rem; /* 24px */
   letter-spacing: var(--tracking-logo);
-  color: var(--color-text-primary);
+  color: var(--color-black-soft);
 }
 
 @utility logo-tagline {
@@ -920,6 +974,9 @@ a:focus-visible,
 @utility megamenu-panel {
   @apply absolute left-0 right-0 top-full p-6 md:p-8;
   background-color: var(--color-white);
+  background-image: var(--marble-texture);
+  background-size: 200px 200px;
+  background-repeat: repeat;
   border-bottom: 1px solid var(--color-border);
   box-shadow: var(--shadow-lg);
   animation: slide-down var(--duration-slow) var(--ease-gentle) both;
@@ -932,17 +989,26 @@ a:focus-visible,
 
 @utility category-card {
   @apply text-center p-4 transition-transform-spring;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
 }
 
 @utility category-card-hover {
   &:hover {
     transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-border-strong);
   }
 }
 
 @utility category-image {
   @apply mb-3 overflow-hidden rounded-xl;
   aspect-ratio: 4/3;
+  background-color: var(--color-marble-medium);
+  background-image: var(--marble-texture);
+  background-size: 200px 200px;
+  background-repeat: repeat;
 }
 
 @utility category-label {

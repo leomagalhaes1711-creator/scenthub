@@ -48,3 +48,12 @@ export default function LogoMonogram({
     </svg>
   );
 }
+
+export type LogoMonogramProps = {
+  /** Size in pixels */
+  size?: number;
+  /** Custom className */
+  className?: string;
+  /** aria-label */
+  ariaLabel?: string;
+};

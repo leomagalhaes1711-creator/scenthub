@@ -65,3 +65,12 @@ export default function LogoCircular({
     </svg>
   );
 }
+
+export type LogoCircularProps = {
+  /** Diameter in pixels */
+  size?: number;
+  /** Custom className */
+  className?: string;
+  /** aria-label */
+  ariaLabel?: string;
+};

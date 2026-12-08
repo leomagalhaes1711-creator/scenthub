@@ -142,7 +142,7 @@ export function getNoteImageWithFallback(noteName: string, category: string): st
 /**
  * Component helper to get note image with error fallback
  */
-export function getNoteImageWithFallback(noteName: string, category: string): {
+export function getNoteImageWithErrorFallback(noteName: string, category: string): {
   src: string;
   onError: (e: React.SyntheticEvent<HTMLImageElement>) => void;
 } {
@@ -176,7 +176,6 @@ export function getCategoryGradient(category: string): string {
     'Fumado': 'linear-gradient(135deg, #d8d8d8 0%, #c8c8c8 100%)',
     'Doce': 'linear-gradient(135deg, #f5e6e8 0%, #e8d5da 100%)',
     'Frutado': 'linear-gradient(135deg, #f5e6e8 0%, #e8d5da 100%)',
-    'Fumado': 'linear-gradient(135deg, #d8d8d8 0%, #c8c8c8 100%)',
   };
   return gradients[category] || 'linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%)';
 }

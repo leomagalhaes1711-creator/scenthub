@@ -48,7 +48,7 @@ export default function Logo({
     <div className="flex flex-col items-start gap-0.5" aria-hidden="true">
       {logoName}
       {showTagline && (
-        <span className={`font-body font-normal uppercase ${taglineStyles[size]} tracking-[0.3em] text-text-muted`}>
+        <span className={`font-body font-normal uppercase ${taglineStyles[size]} tracking-[0.3em] text-gray-500`}>
           PERFUMARIA
         </span>
       )}
@@ -59,7 +59,7 @@ export default function Logo({
     return (
       <Link
         href={href}
-        className={`focus-visible:ring-2 focus-visible:ring-black-soft focus-visible:ring-offset-2 focus-visible:ring-offset-white rounded ${className}`}
+        className={`focus-visible:ring-2 focus-visible:ring-black-soft focus-visible:ring-offset-2 focus-visible:ring-offset-white rounded-md px-2 -mx-2 ${className}`}
         aria-label={ariaLabel}
       >
         {content}
@@ -69,3 +69,15 @@ export default function Logo({
 
   return <div className={className}>{content}</div>;
 }
+
+const sizeStyles = {
+  sm: "text-base",
+  md: "text-xl",
+  lg: "text-2xl md:text-3xl",
+};
+
+const taglineStyles = {
+  sm: "text-[0.5rem]",
+  md: "text-[0.7rem]",
+  lg: "text-[0.8rem]",
+};
