@@ -46,7 +46,8 @@ const noteCategories: Record<string, NoteCategory> = {
 
   // Especiado
   "Canela": "Especiado", "Gengibre": "Especiado", "Noz-moscada": "Especiado", "Pimenta de Sichuan": "Especiado",
-  "Pimenta Rosa": "Especiado", "Açafrão": "Especiado", "Especiarias": "Especiado",
+  "Pimenta Preta": "Especiado", "Pimenta Rosa": "Especiado", "Pimenta Branca": "Especiado", "Açafrão": "Especiado",
+  "Especiarias": "Especiado",
 
   // Aquático
   "Notas Marinhas": "Aquático", "Campanula": "Aquático",

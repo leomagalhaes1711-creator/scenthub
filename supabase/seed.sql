@@ -38,7 +38,10 @@ on conflict (id) do nothing;
 insert into public.notes (id, name, category) values
   ('bergamota', 'Bergamota', 'Cítrico'),
   ('limao', 'Limão', 'Cítrico'),
-  ('pimenta', 'Pimenta', 'Especiado'),
+  ('pimenta-preta', 'Pimenta Preta', 'Especiado'),
+  ('pimenta-rosa', 'Pimenta Rosa', 'Especiado'),
+  ('pimenta-branca', 'Pimenta Branca', 'Especiado'),
+  ('pimenta-sichuan', 'Pimenta de Sichuan', 'Especiado'),
   ('cardamomo', 'Cardamomo', 'Especiado'),
   ('lavanda', 'Lavanda', 'Aromático'),
   ('salva', 'Salva', 'Aromático'),
@@ -87,7 +90,7 @@ insert into public.perfume_notes (perfume_id, note_id, type) values
   ('jardim-secreto', 'sandalo', 'base'),
   ('jardim-secreto', 'musgo', 'base'),
   -- Madeira Negra
-  ('madeira-negra', 'pimenta', 'top'),
+  ('madeira-negra', 'pimenta-preta', 'top'),
   ('madeira-negra', 'cardamomo', 'top'),
   ('madeira-negra', 'geranio', 'heart'),
   ('madeira-negra', 'lavanda', 'heart'),
@@ -115,7 +118,7 @@ insert into public.perfume_notes (perfume_id, note_id, type) values
   ('folha-de-chuva', 'musgo', 'base'),
   ('folha-de-chuva', 'vetiver', 'base'),
   -- Couro e Fumo
-  ('couro-e-fumo', 'pimenta', 'top'),
+  ('couro-e-fumo', 'pimenta-preta', 'top'),
   ('couro-e-fumo', 'incenso', 'heart'),
   ('couro-e-fumo', 'lavanda', 'heart'),
   ('couro-e-fumo', 'couro', 'base'),
