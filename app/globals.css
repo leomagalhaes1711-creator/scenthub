@@ -5,45 +5,45 @@
 
 @theme inline {
   /* ===== 3. COLOR SYSTEM ===== */
-  /* 3.1 Core Palette - Unified Marble Luxury Palette */
-  /* Single warm off-white marble background: #FAF8F5 */
-  --color-marble-base: #FAF8F5;        /* Unified background - warm marble white */
-  --color-marble-vein: #E8E4DD;        /* Subtle vein color for marble effect */
-  --color-marble-card: #FFFFFF;        /* Pure white for cards */
-  --color-marble-muted: #F2EFEB;       /* Slightly darker for hover/muted */
+  /* 3.1 Core Palette - Unified Coral Background */
+  /* Single warm coral background that makes note images pop */
+  --color-coral-bg: #FDF3ED;           /* Soft warm coral - main background */
+  --color-coral-card: #FFFFFF;         /* Pure white for cards */
+  --color-coral-muted: #FAE8E0;        /* Slightly deeper coral for hover/muted */
+  --color-coral-border: #F5DCC8;       /* Border color */
   --color-black-soft: #1A1A1A;
   --color-bronze: #C9A962;
   --color-bronze-dark: #A8904A;
   --color-bronze-light: #D4B87A;
 
-  /* 3.2 Semantic Color Aliases - Unified Marble Palette */
-  /* Backgrounds - ALL unified to the same marble base */
-  --color-bg-primary: var(--color-marble-base);    /* #FAF8F5 */
-  --color-bg-secondary: var(--color-marble-base);  /* #FAF8F5 */
-  --color-bg-muted: var(--color-marble-muted);     /* #F2EFEB */
-  --color-bg-dark: var(--color-marble-vein);       /* #E8E4DD */
-  --color-bg-card: var(--color-marble-card);       /* #FFFFFF */
-  --color-bg-elevated: var(--color-marble-card);   /* #FFFFFF */
+  /* 3.2 Semantic Color Aliases - Unified Coral Palette */
+  /* Backgrounds - ALL unified to the coral base */
+  --color-bg-primary: var(--color-coral-bg);       /* #FDF3ED */
+  --color-bg-secondary: var(--color-coral-bg);     /* #FDF3ED */
+  --color-bg-muted: var(--color-coral-muted);      /* #FAE8E0 */
+  --color-bg-dark: var(--color-coral-border);      /* #F5DCC8 */
+  --color-bg-card: var(--color-coral-card);        /* #FFFFFF */
+  --color-bg-elevated: var(--color-coral-card);    /* #FFFFFF */
 
   /* Text */
   --color-text-primary: var(--color-black-soft);   /* #1A1A1A */
   --color-text-secondary: #5A5650;
   --color-text-muted: #8E8880;
   --color-text-muted-light: #B8B0A8;
-  --color-text-inverse: var(--color-marble-card);  /* #FFFFFF */
+  --color-text-inverse: var(--color-coral-card);   /* #FFFFFF */
   --color-text-gold: var(--color-bronze);
 
   /* Borders & Dividers */
-  --color-border: var(--color-marble-vein);        /* #E8E4DD */
-  --color-border-strong: #D4D0C8;
-  --color-border-subtle: var(--color-marble-muted); /* #F2EFEB */
-  --color-divider: var(--color-marble-vein);       /* #E8E4DD */
+  --color-border: var(--color-coral-border);       /* #F5DCC8 */
+  --color-border-strong: #E8C8A8;
+  --color-border-subtle: var(--color-coral-muted); /* #FAE8E0 */
+  --color-divider: var(--color-coral-border);      /* #F5DCC8 */
 
   /* Interactive */
   --color-focus: var(--color-bronze);
   --color-focus-ring: rgba(201, 169, 98, 0.35);
-  --color-hover: var(--color-marble-muted);
-  --color-active: var(--color-marble-vein);
+  --color-hover: var(--color-coral-muted);
+  --color-active: var(--color-coral-border);
 
   /* Semantic */
   --color-error: #C62828;
@@ -51,9 +51,7 @@
   --color-warning: #EF6C00;
   --color-info: var(--color-bronze);
 
-  /* Marble Texture Effects - Elegant veined marble */
-  --marble-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cfilter id='marble'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23marble)' opacity='0.08'/%3E%3C/svg%3E");
-  --marble-texture-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cfilter id='marble'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23marble)' opacity='0.12'/%3E%3C/svg%3E");
+  /* No texture - solid colors only */
 
   /* ===== 4. TYPOGRAPHY SYSTEM ===== */
   /* 4.1 Font Families - PARFYMER Design System */
@@ -191,11 +189,8 @@
 
 /* ===== BASE STYLES ===== */
 :root {
-  /* Override body defaults - Unified Marble Background */
+  /* Override body defaults - Unified Coral Background */
   background-color: var(--color-bg-primary);
-  background-image: var(--marble-texture);
-  background-size: 400px 400px;
-  background-repeat: repeat;
   color: var(--color-text-primary);
   font-family: var(--font-body);
   line-height: var(--leading-body);
@@ -207,9 +202,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     background-color: #2A2825;
-    background-image: var(--marble-texture-dark);
-    background-size: 400px 400px;
-    background-repeat: repeat;
+    color: #F5F0EB;
   }
 }
 
@@ -643,9 +636,6 @@ a:focus-visible,
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  background-image: var(--marble-texture);
-  background-size: 400px 400px;
-  background-repeat: repeat;
 }
 
 @utility card-perfume-hover {
@@ -661,9 +651,6 @@ a:focus-visible,
   aspect-ratio: 4/5;
   border-radius: var(--radius-xl);
   background-color: var(--color-bg-muted);
-  background-image: var(--marble-texture);
-  background-size: 400px 400px;
-  background-repeat: repeat;
 }
 
 @utility card-perfume-image-img {
@@ -943,9 +930,6 @@ a:focus-visible,
   @apply sticky top-0 z-[1000];
   height: 72px;
   background-color: var(--color-bg-card);
-  background-image: var(--marble-texture);
-  background-size: 400px 400px;
-  background-repeat: repeat;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -973,8 +957,6 @@ a:focus-visible,
 @utility megamenu-panel {
   @apply absolute left-0 right-0 top-full p-6 md:p-8;
   background-color: var(--color-bg-card);
-  background-image: var(--marble-texture);
-  background-size: 400px 400px;
   background-repeat: repeat;
   border-bottom: 1px solid var(--color-border);
   box-shadow: var(--shadow-lg);
@@ -1005,9 +987,6 @@ a:focus-visible,
   @apply mb-3 overflow-hidden rounded-xl;
   aspect-ratio: 4/3;
   background-color: var(--color-bg-muted);
-  background-image: var(--marble-texture);
-  background-size: 400px 400px;
-  background-repeat: repeat;
 }
 
 @utility category-label {
