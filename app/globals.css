@@ -5,45 +5,50 @@
 
 @theme inline {
   /* ===== 3. COLOR SYSTEM ===== */
-  /* 3.1 Core Palette - Unified Coral Background */
-  /* Single warm coral background that makes note images pop */
-  --color-coral-bg: #FDF3ED;           /* Soft warm coral - main background */
-  --color-coral-card: #FFFFFF;         /* Pure white for cards */
-  --color-coral-muted: #FAE8E0;        /* Slightly deeper coral for hover/muted */
-  --color-coral-border: #F5DCC8;       /* Border color */
+  /* 3.1 Core Palette - Pure White Clean Background */
+  --color-white: #FFFFFF;
   --color-black-soft: #1A1A1A;
   --color-bronze: #C9A962;
   --color-bronze-dark: #A8904A;
   --color-bronze-light: #D4B87A;
+  --color-gray-100: #F5F5F5;
+  --color-gray-200: #EEEEEE;
+  --color-gray-300: #E0E0E0;
+  --color-gray-400: #BDBDBD;
+  --color-gray-500: #9E9E9E;
+  --color-gray-600: #757575;
+  --color-gray-700: #616161;
+  --color-gray-800: #424242;
+  --color-gray-900: #212121;
 
-  /* 3.2 Semantic Color Aliases - Unified Coral Palette */
-  /* Backgrounds - ALL unified to the coral base */
-  --color-bg-primary: var(--color-coral-bg);       /* #FDF3ED */
-  --color-bg-secondary: var(--color-coral-bg);     /* #FDF3ED */
-  --color-bg-muted: var(--color-coral-muted);      /* #FAE8E0 */
-  --color-bg-dark: var(--color-coral-border);      /* #F5DCC8 */
-  --color-bg-card: var(--color-coral-card);        /* #FFFFFF */
-  --color-bg-elevated: var(--color-coral-card);    /* #FFFFFF */
+  /* 3.2 Semantic Color Aliases - Pure White Palette */
+  /* Backgrounds - ALL pure white */
+  --color-bg-primary: var(--color-white);        /* #FFFFFF */
+  --color-bg-secondary: var(--color-white);      /* #FFFFFF */
+  --color-bg-muted: var(--color-gray-100);       /* #F5F5F5 */
+  --color-bg-dark: var(--color-gray-200);        /* #EEEEEE */
+  --color-bg-card: var(--color-white);           /* #FFFFFF */
+  --color-bg-elevated: var(--color-white);       /* #FFFFFF */
 
   /* Text */
   --color-text-primary: var(--color-black-soft);   /* #1A1A1A */
-  --color-text-secondary: #5A5650;
-  --color-text-muted: #8E8880;
-  --color-text-muted-light: #B8B0A8;
-  --color-text-inverse: var(--color-coral-card);   /* #FFFFFF */
+  --color-text-secondary: var(--color-gray-700);   /* #616161 */
+  --color-text-muted: var(--color-gray-500);       /* #9E9E9E */
+  --color-text-muted-light: var(--color-gray-400); /* #BDBDBD */
+  --color-text-inverse: var(--color-white);        /* #FFFFFF */
   --color-text-gold: var(--color-bronze);
 
   /* Borders & Dividers */
-  --color-border: var(--color-coral-border);       /* #F5DCC8 */
-  --color-border-strong: #E8C8A8;
-  --color-border-subtle: var(--color-coral-muted); /* #FAE8E0 */
-  --color-divider: var(--color-coral-border);      /* #F5DCC8 */
+  --color-border: var(--color-gray-300);        /* #E0E0E0 */
+  --color-border-strong: var(--color-gray-400); /* #BDBDBD */
+  --color-border-subtle: var(--color-gray-200); /* #EEEEEE */
+  --color-divider: var(--color-gray-300);       /* #E0E0E0 */
 
   /* Interactive */
   --color-focus: var(--color-bronze);
   --color-focus-ring: rgba(201, 169, 98, 0.35);
-  --color-hover: var(--color-coral-muted);
-  --color-active: var(--color-coral-border);
+  --color-hover: var(--color-gray-100);
+  --color-active: var(--color-gray-200);
 
   /* Semantic */
   --color-error: #C62828;
@@ -189,7 +194,7 @@
 
 /* ===== BASE STYLES ===== */
 :root {
-  /* Override body defaults - Unified Coral Background */
+  /* Override body defaults - Pure White Background */
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   font-family: var(--font-body);
@@ -201,8 +206,8 @@
 /* Dark mode variant */
 @media (prefers-color-scheme: dark) {
   :root {
-    background-color: #2A2825;
-    color: #F5F0EB;
+    background-color: #1A1A1A;
+    color: #FFFFFF;
   }
 }
 
